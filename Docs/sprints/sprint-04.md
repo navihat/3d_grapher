@@ -25,7 +25,7 @@ Hiện trạng đầu sprint (23/11): sprint 3 trượt Gate 1; module vẽ đ�
 | S2-05 | Bật Extended Tracking (Device Pose Observer) | Che tay một góc phiếu, vật thể không biến mất | T4 25/11 | | ⬜ |
 | S2-03, S3-04 | Đo lại tracking (20/40/60 cm × 0/30/60° × che tay) và độ lệch hệ trục (gốc O + 4 điểm, 3 góc nhìn) sau khi sửa S2-04, S2-05 | Hai bảng đo mới; lệch không quá 2–3 mm khi nhìn thẳng | T6 27/11 | | ⬜ |
 | S2-06 | Build APK có gọi NCalc | APK chạy trên 2 máy Android, ghi tên máy vào báo cáo tuần | T6 27/11 | | ⬜ |
-| S4-02 | *(nếu kịp)* Nhiều target: mỗi phiếu bài một target, `TargetOrigin` trả đúng mã target | Quét 2 phiếu khác nhau, app nhận đúng mã từng phiếu | CN 29/11 | | ⬜ |
+| S4-02 | *(đã bỏ)* Nhiều target: hiện chưa hỏi/xác nhận được yêu cầu | — | CN 29/11 | | ➡️ |
 
 ### Thái — Vẽ đồ thị
 
@@ -84,7 +84,7 @@ Hiện trạng đầu sprint (23/11): sprint 3 trượt Gate 1; module vẽ đ�
 
 | Rủi ro | Dấu hiệu sớm | Phương án |
 | --- | --- | --- |
-| Trượt Gate 1 lần ba | S2-04, S2-05 chưa xong vào T5 | Đường găng S2-02 → S2-04 → S2-05 → S2-03 → S2-13 làm trước mọi việc khác của Duy; S4-02 (nhiều target) bỏ nếu chậm |
+| Trượt Gate 1 lần ba | S2-04, S2-05 chưa xong vào T5 | Đường găng S2-02 → S2-04 → S2-05 → S2-03 → S2-13 làm trước mọi việc khác của Duy; S4-02 đã bỏ vì chưa hỏi/xác nhận được yêu cầu |
 | Chưa có APK nên không kiểm được NCalc trên Android (IL2CPP) | S2-06 chưa xong vào T6 | Build APK tối giản chỉ gọi NCalc trước; dự phòng tự viết parser shunting-yard |
 | Phần UI và bài tập dồn vào cuối tuần | S3-01 chưa xong vào T4 | Ưu tiên S3-01 → S3-07 → S4-07; S4-08 – S4-10 chuyển sang sprint 5 (trước Gate 2) |
 | Giảng viên chưa xác nhận hướng bài học | Chưa có trả lời vào T4 | Hỏi trực tiếp trên lớp; tiếp tục làm theo đề xuất 10/11 |
