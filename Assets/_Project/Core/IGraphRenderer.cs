@@ -26,6 +26,22 @@ namespace Grapher.Core
         void SetParameter(string name, float value);
 
         /// <summary>
+        /// Hiện chồng đĩa mỏng dùng quy tắc trung điểm để xấp xỉ khối tròn xoay.
+        /// count phải nằm trong khoảng 4 đến 32.
+        /// </summary>
+        string SetDiskCount(int count);
+
+        /// <summary>
+        /// Di chuyển lát cắt vuông góc Ox. Giá trị bán kính sau lần gọi thành công
+        /// có thể lấy qua SliceRadius.
+        /// </summary>
+        string SetSlicePosition(float x);
+
+        int DiskCount { get; }
+        float SliceX { get; }
+        float SliceRadius { get; }
+
+        /// <summary>
         /// Bật/tắt từng lớp hình.
         /// </summary>
         void SetLayerVisible(GraphLayer layer, bool visible);
@@ -40,6 +56,8 @@ namespace Grapher.Core
     {
         Curve,
         Area,
-        Solid
+        Solid,
+        DiskStack,
+        CrossSection
     }
 }

@@ -20,6 +20,8 @@ namespace Grapher.Graphing
     public class GraphRenderer : MonoBehaviour, IGraphRenderer
     {
         private const int MaxCurveSegments = 8;
+        private const int MinDiskCount = 4;
+        private const int MaxDiskCount = 32;
 
         [Header("Thành phần")]
         [SerializeField] private LineRenderer _curve;
@@ -36,6 +38,10 @@ namespace Grapher.Graphing
 
         [Tooltip("360 = khối đầy đủ (nửa dưới nằm dưới mặt giấy); 180 = chỉ nửa nổi trên giấy")]
         [SerializeField] private float _solidSweepDegrees = 360f;
+
+        [Header("Khám phá bằng thanh trượt")]
+        [Tooltip("Số đoạn quanh mỗi đĩa và lát cắt")]
+        [SerializeField] private int _explorationSegments = 32;
 
         [Tooltip("Độ nâng khỏi mặt giấy (đơn vị đồ thị) để không bị nhấp nháy với giấy")]
         [SerializeField] private float _areaLift = 0.01f;
@@ -66,6 +72,22 @@ namespace Grapher.Graphing
         private Vector3[] _solidVertices;
         private int[] _solidTriangles;
         private Mesh _solidMesh;
+
+        private MeshFilter _diskStack;
+        private Mesh _diskStackMesh;
+        private Vector3[] _diskStackVertices;
+        private int[] _diskStackTriangles;
+        private readonly float[] _diskRadii = new float[MaxDiskCount];
+        private MeshFilter _crossSection;
+        private Mesh _crossSectionMesh;
+        private Vector3[] _crossSectionVertices;
+        private int[] _crossSectionTriangles;
+        private bool _diskStackVisible;
+        private bool _crossSectionVisible;
+
+        public int DiskCount { get; private set; } = MinDiskCount;
+        public float SliceX { get; private set; }
+        public float SliceRadius { get; private set; }
 
         private readonly Stopwatch _stopwatch = new Stopwatch();
 
@@ -113,6 +135,8 @@ namespace Grapher.Graphing
             _solidMesh.MarkDynamic();
             _solid.sharedMesh = _solidMesh;
 
+            CreateExplorationMeshes();
+
             Clear();
         }
 
@@ -139,6 +163,8 @@ namespace Grapher.Graphing
         {
             Destroy(_areaMesh);
             Destroy(_solidMesh);
+            Destroy(_diskStackMesh);
+            Destroy(_crossSectionMesh);
             for (var k = 1; k < _curves.Length; k++)
             {
                 if (_curves[k] != null)
@@ -231,6 +257,68 @@ namespace Grapher.Graphing
             Rebuild();
         }
 
+        public string SetDiskCount(int count)
+        {
+            if (count < MinDiskCount || count > MaxDiskCount)
+            {
+                return $"Số đĩa phải từ {MinDiskCount} đến {MaxDiskCount}.";
+            }
+            if (_function == null)
+            {
+                return "Chưa có hàm số để vẽ.";
+            }
+
+            var previousCount = DiskCount;
+            DiskCount = count;
+            if (!TryFillDiskStack(out var error))
+            {
+                DiskCount = previousCount;
+                return error;
+            }
+            _solid.GetComponent<MeshRenderer>().enabled = false;
+            _crossSectionVisible = false;
+            _crossSection.GetComponent<MeshRenderer>().enabled = false;
+            _diskStackVisible = true;
+            _diskStack.GetComponent<MeshRenderer>().enabled = true;
+            return null;
+        }
+
+        public string SetSlicePosition(float x)
+        {
+            if (_function == null)
+            {
+                return "Chưa có hàm số để vẽ.";
+            }
+            if (x < _a || x > _b)
+            {
+                return "Vị trí lát cắt phải nằm trong khoảng từ a đến b.";
+            }
+
+            var value = _function.Evaluate(x);
+            if (double.IsNaN(value) || double.IsInfinity(value))
+            {
+                return "Hàm số không xác định tại vị trí lát cắt này.";
+            }
+            if (value < 0d)
+            {
+                return "Bán kính f(x) phải không âm tại vị trí lát cắt.";
+            }
+
+            SliceX = x;
+            SliceRadius = (float)value;
+            CrossSectionGeometry.Fill(SliceX, SliceRadius, _explorationSegments,
+                _solidSweepDegrees * Mathf.Deg2Rad, _crossSectionVertices, _crossSectionTriangles);
+            _crossSectionMesh.vertices = _crossSectionVertices;
+            _crossSectionMesh.triangles = _crossSectionTriangles;
+            _crossSectionMesh.RecalculateBounds();
+            _solid.GetComponent<MeshRenderer>().enabled = false;
+            _diskStackVisible = false;
+            _diskStack.GetComponent<MeshRenderer>().enabled = false;
+            _crossSectionVisible = true;
+            _crossSection.GetComponent<MeshRenderer>().enabled = true;
+            return null;
+        }
+
         public void SetLayerVisible(GraphLayer layer, bool visible)
         {
             switch (layer)
@@ -246,6 +334,14 @@ namespace Grapher.Graphing
                     break;
                 case GraphLayer.Solid:
                     _solid.GetComponent<MeshRenderer>().enabled = visible;
+                    break;
+                case GraphLayer.DiskStack:
+                    _diskStackVisible = visible;
+                    _diskStack.GetComponent<MeshRenderer>().enabled = visible;
+                    break;
+                case GraphLayer.CrossSection:
+                    _crossSectionVisible = visible;
+                    _crossSection.GetComponent<MeshRenderer>().enabled = visible;
                     break;
             }
         }
@@ -269,6 +365,11 @@ namespace Grapher.Graphing
             _solidMesh.vertices = _solidVertices;
             _solidMesh.triangles = _solidTriangles;
             _solidMesh.RecalculateBounds();
+
+            _diskStackVisible = false;
+            _crossSectionVisible = false;
+            if (_diskStack != null) _diskStack.GetComponent<MeshRenderer>().enabled = false;
+            if (_crossSection != null) _crossSection.GetComponent<MeshRenderer>().enabled = false;
         }
 
         private void Rebuild()
@@ -311,7 +412,80 @@ namespace Grapher.Graphing
             _solidMesh.RecalculateNormals();
             _solidMesh.RecalculateBounds();
 
+            RebuildExplorationMeshes();
+
             LastRebuildMilliseconds = _stopwatch.Elapsed.TotalMilliseconds;
+        }
+
+        private void CreateExplorationMeshes()
+        {
+            var sourceRenderer = _solid.GetComponent<MeshRenderer>();
+            _diskStack = CreateMeshChild("Disk Stack", sourceRenderer);
+            _diskStackVertices = new Vector3[DiskStackGeometry.VertexCount(MaxDiskCount, _explorationSegments)];
+            _diskStackTriangles = new int[DiskStackGeometry.TriangleIndexCount(MaxDiskCount, _explorationSegments)];
+            _diskStackMesh = new Mesh { name = "GraphDiskStack" };
+            _diskStackMesh.MarkDynamic();
+            _diskStack.sharedMesh = _diskStackMesh;
+
+            _crossSection = CreateMeshChild("Cross Section", sourceRenderer);
+            _crossSectionVertices = new Vector3[CrossSectionGeometry.VertexCount(_explorationSegments)];
+            _crossSectionTriangles = new int[CrossSectionGeometry.TriangleIndexCount(_explorationSegments)];
+            _crossSectionMesh = new Mesh { name = "GraphCrossSection" };
+            _crossSectionMesh.MarkDynamic();
+            _crossSection.sharedMesh = _crossSectionMesh;
+        }
+
+        private MeshFilter CreateMeshChild(string name, MeshRenderer sourceRenderer)
+        {
+            var child = new GameObject(name);
+            child.layer = _solid.gameObject.layer;
+            child.transform.SetParent(_solid.transform.parent, false);
+            child.transform.SetLocalPositionAndRotation(_solid.transform.localPosition, _solid.transform.localRotation);
+            child.transform.localScale = _solid.transform.localScale;
+            var filter = child.AddComponent<MeshFilter>();
+            var meshRenderer = child.AddComponent<MeshRenderer>();
+            meshRenderer.sharedMaterials = sourceRenderer.sharedMaterials;
+            meshRenderer.shadowCastingMode = sourceRenderer.shadowCastingMode;
+            meshRenderer.receiveShadows = sourceRenderer.receiveShadows;
+            meshRenderer.enabled = false;
+            return filter;
+        }
+
+        private bool TryFillDiskStack(out string error)
+        {
+            var width = (_b - _a) / DiskCount;
+            for (var i = 0; i < DiskCount; i++)
+            {
+                var value = _function.Evaluate(_a + (i + 0.5f) * width);
+                if (double.IsNaN(value) || double.IsInfinity(value) || value < 0d)
+                {
+                    error = "Không thể tạo chồng đĩa vì f(x) phải xác định và không âm trên đoạn đang xét.";
+                    return false;
+                }
+                _diskRadii[i] = (float)value;
+            }
+
+            DiskStackGeometry.Fill(_a, _b, _diskRadii, DiskCount, MaxDiskCount, _explorationSegments,
+                _solidSweepDegrees * Mathf.Deg2Rad, _diskStackVertices, _diskStackTriangles);
+            _diskStackMesh.vertices = _diskStackVertices;
+            _diskStackMesh.triangles = _diskStackTriangles;
+            _diskStackMesh.RecalculateNormals();
+            _diskStackMesh.RecalculateBounds();
+            error = null;
+            return true;
+        }
+
+        private void RebuildExplorationMeshes()
+        {
+            if (_diskStackVisible && !TryFillDiskStack(out _))
+            {
+                _diskStackVisible = false;
+                _diskStack.GetComponent<MeshRenderer>().enabled = false;
+            }
+            if (_crossSectionVisible)
+            {
+                SetSlicePosition(Mathf.Clamp(SliceX, _a, _b));
+            }
         }
     }
 }

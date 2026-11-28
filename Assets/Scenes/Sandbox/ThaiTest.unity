@@ -151,6 +151,62 @@ Transform:
   - {fileID: 1426310748}
   m_Father: {fileID: 1293244468}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &459466278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 459466280}
+  - component: {fileID: 459466279}
+  m_Layer: 0
+  m_Name: GraphSandbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &459466279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459466278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98ebb5e0ee413463ab52bfafad098e69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Grapher.Graphing::Grapher.Graphing.GraphSandbox
+  _renderer: {fileID: 1426310749}
+  _expressions:
+  - k*sqrt(x)
+  - "k*(2x - x\xB2)"
+  - k*sin x
+  - k/x
+  - k*tan x
+  _k: 1
+  _a: 0
+  _b: 4
+  _diskCount: 4
+  _sliceX: 0
+--- !u!4 &459466280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 459466278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0348, y: -0.033, z: -0.0378}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1293244464
 GameObject:
   m_ObjectHideFlags: 0
@@ -192,7 +248,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1293244464}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 886328de6a5c14cbb85854fdf1a5085b, type: 3}
   m_Name: 
@@ -296,6 +352,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4757735876143394588, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
   m_PrefabInstance: {fileID: 6137850638960768170}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1426310749 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2903848545996212048, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
+  m_PrefabInstance: {fileID: 6137850638960768170}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c069592723fb8bfcab806457396287a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Grapher.Graphing::Grapher.Graphing.GraphRenderer
 --- !u!1 &1560991291
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +663,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 419701520}
     m_Modifications:
+    - target: {fileID: 2903848545996212048, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
+      propertyPath: _initialA
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2903848545996212048, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
+      propertyPath: _initialB
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2903848545996212048, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
+      propertyPath: _initialExpression
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2903848545996212048, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
+      propertyPath: _solidSweepDegrees
+      value: 360
+      objectReference: {fileID: 0}
     - target: {fileID: 4757735876143394588, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -640,6 +723,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Graph
       objectReference: {fileID: 0}
+    - target: {fileID: 9055951299003593567, guid: 64b313d6f906bf25284f5520d93177b4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -652,3 +739,4 @@ SceneRoots:
   - {fileID: 1560991293}
   - {fileID: 2041455221}
   - {fileID: 1293244468}
+  - {fileID: 459466280}

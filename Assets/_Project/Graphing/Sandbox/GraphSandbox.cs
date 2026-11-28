@@ -1,4 +1,5 @@
 using UnityEngine;
+using Grapher.Core;
 
 namespace Grapher.Graphing
 {
@@ -19,10 +20,14 @@ namespace Grapher.Graphing
         [SerializeField] private float _k = 1f;
         [SerializeField] private float _a = 0f;
         [SerializeField] private float _b = 4f;
+        [SerializeField] private int _diskCount = 4;
+        [SerializeField] private float _sliceX;
 
         private int _selected;
         private string _error;
         private double _maxRebuildMilliseconds;
+        private bool _showDisks;
+        private bool _showSlice;
 
         private void Start()
         {
@@ -63,6 +68,24 @@ namespace Grapher.Graphing
             var k = Slider("k", _k, -3f, 3f);
             var a = Slider("a", _a, -5f, 5f);
             var b = Slider("b", _b, -5f, 10f);
+            var showDisks = GUILayout.Toggle(_showDisks, "Hiện chồng đĩa mỏng");
+            var showSlice = GUILayout.Toggle(_showSlice, "Hiện lát cắt tại x");
+
+            if (showDisks && showSlice)
+            {
+                // Hai hình dùng cùng không gian với khối; chỉ hiện một hình minh hoạ tại một thời điểm.
+                if (!_showDisks)
+                {
+                    showSlice = false;
+                }
+                else
+                {
+                    showDisks = false;
+                }
+            }
+
+            _diskCount = Mathf.RoundToInt(Slider("n", _diskCount, 4f, 32f));
+            _sliceX = Slider("x lát cắt", _sliceX, Mathf.Min(_a, _b), Mathf.Max(_a, _b));
 
             if (!Mathf.Approximately(k, _k))
             {
@@ -78,8 +101,27 @@ namespace Grapher.Graphing
                 RecordTiming();
             }
 
+            if (showDisks != _showDisks || (showDisks && _diskCount != _renderer.DiskCount))
+            {
+                _error = showDisks ? _renderer.SetDiskCount(_diskCount) : null;
+                _renderer.SetLayerVisible(GraphLayer.DiskStack, showDisks && _error == null);
+                _renderer.SetLayerVisible(GraphLayer.Solid, !showDisks && !showSlice);
+            }
+            if (showSlice != _showSlice || (showSlice && !Mathf.Approximately(_sliceX, _renderer.SliceX)))
+            {
+                _error = showSlice ? _renderer.SetSlicePosition(_sliceX) : null;
+                _renderer.SetLayerVisible(GraphLayer.CrossSection, showSlice && _error == null);
+                _renderer.SetLayerVisible(GraphLayer.Solid, !showDisks && !showSlice);
+            }
+            _showDisks = showDisks;
+            _showSlice = showSlice;
+
             GUILayout.Label($"Dựng lại: {_renderer.LastRebuildMilliseconds:F2} ms " +
                             $"(lấy mẫu {_renderer.LastSampleMilliseconds:F2} ms), lớn nhất {_maxRebuildMilliseconds:F2} ms");
+            if (_showSlice && _error == null)
+            {
+                GUILayout.Label($"f({_renderer.SliceX:F2}) = {_renderer.SliceRadius:F3}");
+            }
             if (_error != null)
             {
                 GUILayout.Label(_error);
