@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QCARConfig>
   <Tracking>
-    <ImageTarget name="worksheet_v1" size="1.000000 0.707157" />
+    <ImageTarget name="ws-01" size="1.000000 0.749765" />
   </Tracking>
 </QCARConfig>

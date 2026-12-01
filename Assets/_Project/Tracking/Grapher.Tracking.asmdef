@@ -3,7 +3,8 @@
     "rootNamespace": "Grapher.Tracking",
     "references": [
         "Grapher.Core",
-        "VuforiaScripts"
+        "VuforiaScripts",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
