@@ -1,16 +1,25 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Vuforia;
 using Grapher.Core;
+using Grapher.Tracking.Calibration;
 
 namespace Grapher.Tracking
 {
     /// <summary>
-    /// Thành phần gắn trên ImageTarget của Vuforia để cung cấp Transform gốc O đã chuẩn hóa (1cm = 1 đơn vị).
+    /// Thành phần gắn trên ImageTarget của Vuforia để cung cấp Transform gốc O đã chuẩn hóa (1cm = 1 đơn vị)
+    /// và quản lý cấu hình căn chỉnh mặc định lẫn tinh chỉnh runtime.
     /// </summary>
     [RequireComponent(typeof(ObserverBehaviour))]
     public class TargetOrigin : MonoBehaviour, ITargetOrigin
     {
+        public const float MinMetersPerUnit = 0.008f;
+        public const float MaxMetersPerUnit = 0.012f;
+        public const float DefaultSurfaceLiftMeters = 0.0005f;
+
+        private static readonly List<TargetOrigin> ActiveInstances = new List<TargetOrigin>();
+
         [Header("Target Identity")]
         [Tooltip("Mã định danh của phiếu bài tập")]
         [SerializeField] private string _targetId = "worksheet_lesson13_01";
@@ -19,8 +28,33 @@ namespace Grapher.Tracking
         [Tooltip("Transform gốc O(0,0,0) trùng khít hệ trục in trên giấy")]
         [SerializeField] private Transform _graphRoot;
 
+        [Header("Calibration Defaults")]
+        [Tooltip("Độ lệch gốc O (mét) trên mặt phẳng XZ so với tâm ImageTarget")]
+        [SerializeField] private Vector2 _defaultOriginOffsetMeters;
+
+        [Tooltip("Tỉ lệ mét cho mỗi đơn vị đồ thị (mặc định 0.01 = 1 cm)")]
+        [SerializeField] private float _defaultMetersPerUnit = 0.01f;
+
+        [Tooltip("Độ nâng khỏi mặt giấy (mét) để tránh z-fighting, mặc định 0.5 mm")]
+        [SerializeField] private float _surfaceLiftMeters = DefaultSurfaceLiftMeters;
+
+        [Tooltip("Tự động áp cấu hình căn chỉnh lên GraphRoot khi khởi chạy")]
+        [SerializeField] private bool _applyCalibrationOnAwake = true;
+
+        [Tooltip("Tự động nạp bản tinh chỉnh đã lưu trong PlayerPrefs khi khởi chạy")]
+        [SerializeField] private bool _loadSavedCalibrationOnAwake = true;
+
+        [SerializeField, HideInInspector] private bool _hasConfiguredDefault;
+
         private ObserverBehaviour _observer;
         private TrackingState _currentState = TrackingState.Unknown;
+        private Vector2 _runtimeOffsetMeters;
+        private float _runtimeMetersPerUnit = 0.01f;
+
+        /// <summary>
+        /// Danh sách các TargetOrigin đang hoạt động trên Scene (tránh gọi FindObjects trong Update/OnGUI).
+        /// </summary>
+        public static IReadOnlyList<TargetOrigin> ActiveTargets => ActiveInstances;
 
         /// <summary>
         /// Sự kiện bắn ra khi trạng thái tracking thay đổi (Tracked, ExtendedTracked, Lost).
@@ -31,9 +65,23 @@ namespace Grapher.Tracking
 
         public Transform OriginTransform => _graphRoot != null ? _graphRoot : transform;
 
+        public Transform GraphRoot => _graphRoot;
+
         public bool IsTracked => _currentState == TrackingState.Tracked || _currentState == TrackingState.ExtendedTracked;
 
         public TrackingState CurrentState => _currentState;
+
+        public bool HasSavedOverride { get; private set; }
+
+        public Vector2 DefaultOriginOffsetMeters => _defaultOriginOffsetMeters;
+
+        public float DefaultMetersPerUnit => _defaultMetersPerUnit;
+
+        public float SurfaceLiftMeters => _surfaceLiftMeters;
+
+        public Vector2 ActiveOriginOffsetMeters => _runtimeOffsetMeters;
+
+        public float ActiveMetersPerUnit => _runtimeMetersPerUnit;
 
         private void Awake()
         {
@@ -42,6 +90,21 @@ namespace Grapher.Tracking
             {
                 _observer.OnTargetStatusChanged += HandleTargetStatusChanged;
             }
+
+            InitializeCalibration();
+        }
+
+        private void OnEnable()
+        {
+            if (!ActiveInstances.Contains(this))
+            {
+                ActiveInstances.Add(this);
+            }
+        }
+
+        private void OnDisable()
+        {
+            ActiveInstances.Remove(this);
         }
 
         private void OnDestroy()
@@ -50,6 +113,175 @@ namespace Grapher.Tracking
             {
                 _observer.OnTargetStatusChanged -= HandleTargetStatusChanged;
             }
+        }
+
+        /// <summary>
+        /// Trả về chữ ký của bộ thông số mặc định hiện tại để đối chiếu với PlayerPrefs.
+        /// </summary>
+        public string GetDefaultSignature()
+        {
+            return CalibrationPersistence.ComputeDefaultSignature(_defaultOriginOffsetMeters, _defaultMetersPerUnit);
+        }
+
+        /// <summary>
+        /// Trả về tên target khai báo trên ObserverBehaviour của Vuforia (nếu có).
+        /// </summary>
+        public string GetVuforiaTargetName()
+        {
+            if (_observer == null)
+            {
+                _observer = GetComponent<ObserverBehaviour>();
+            }
+            return _observer != null ? _observer.TargetName : string.Empty;
+        }
+
+        /// <summary>
+        /// Áp dụng giá trị offset và scale mới tại runtime và cập nhật Transform của GraphRoot ngay lập tức.
+        /// </summary>
+        public void ApplyRuntimeCalibration(Vector2 offsetMeters, float unitScaleMeters)
+        {
+            _runtimeOffsetMeters = offsetMeters;
+            _runtimeMetersPerUnit = ClampScale(unitScaleMeters);
+            ApplyTransformToGraphRoot();
+        }
+
+        /// <summary>
+        /// Lưu bộ giá trị tinh chỉnh runtime hiện tại vào PlayerPrefs kèm chữ ký mặc định.
+        /// </summary>
+        public void SaveRuntimeCalibration()
+        {
+            CalibrationPersistence.Save(_targetId, _runtimeOffsetMeters, _runtimeMetersPerUnit, GetDefaultSignature());
+            HasSavedOverride = true;
+        }
+
+        /// <summary>
+        /// Khôi phục thông số runtime về giá trị mặc định, đồng thời xóa bản lưu cục bộ nếu clearSaved = true.
+        /// </summary>
+        public void ResetRuntimeCalibration(bool clearSaved = true)
+        {
+            if (clearSaved)
+            {
+                CalibrationPersistence.Clear(_targetId);
+                HasSavedOverride = false;
+            }
+
+            _runtimeOffsetMeters = _defaultOriginOffsetMeters;
+            _runtimeMetersPerUnit = ClampScale(_defaultMetersPerUnit);
+            ApplyTransformToGraphRoot();
+        }
+
+        /// <summary>
+        /// Cập nhật giá trị mặc định trong Editor (từ Inspector, Scene Picker hoặc Sync Manifest) và căn chỉnh GraphRoot.
+        /// </summary>
+        public void SetDefaultCalibrationInEditor(Vector2 offsetMeters, float unitScaleMeters)
+        {
+            _defaultOriginOffsetMeters = offsetMeters;
+            _defaultMetersPerUnit = ClampScale(unitScaleMeters);
+            _hasConfiguredDefault = true;
+            _runtimeOffsetMeters = _defaultOriginOffsetMeters;
+            _runtimeMetersPerUnit = _defaultMetersPerUnit;
+            ApplyTransformToGraphRoot();
+        }
+
+        /// <summary>
+        /// Lấy tọa độ và tỉ lệ hiện có trên GraphRoot để lưu làm thông số mặc định.
+        /// </summary>
+        public bool CaptureDefaultCalibrationFromGraphRoot()
+        {
+            if (_graphRoot == null)
+            {
+                return false;
+            }
+
+            var pos = _graphRoot.localPosition;
+            var scale = _graphRoot.localScale.x > 0f ? _graphRoot.localScale.x : 0.01f;
+            SetDefaultCalibrationInEditor(new Vector2(pos.x, pos.z), scale);
+            return true;
+        }
+
+        /// <summary>
+        /// Tìm Transform con tên "GraphRoot" hoặc tạo mới nếu chưa tồn tại.
+        /// </summary>
+        public Transform EnsureGraphRootExists()
+        {
+            if (_graphRoot != null)
+            {
+                return _graphRoot;
+            }
+
+            var existing = transform.Find("GraphRoot");
+            if (existing != null)
+            {
+                _graphRoot = existing;
+                return _graphRoot;
+            }
+
+            var rootObject = new GameObject("GraphRoot");
+            rootObject.transform.SetParent(transform, false);
+            rootObject.transform.localPosition = new Vector3(
+                _defaultOriginOffsetMeters.x,
+                _surfaceLiftMeters,
+                _defaultOriginOffsetMeters.y);
+            rootObject.transform.localRotation = Quaternion.identity;
+            rootObject.transform.localScale = Vector3.one * ClampScale(_defaultMetersPerUnit);
+            _graphRoot = rootObject.transform;
+            return _graphRoot;
+        }
+
+        private void InitializeCalibration()
+        {
+            // Giữ nguyên vị trí GraphRoot đặt tay ở các scene cũ nếu chưa từng cấu hình thông số mặc định mới.
+            if (!_hasConfiguredDefault && _graphRoot != null && _defaultOriginOffsetMeters == Vector2.zero
+                && (Mathf.Abs(_graphRoot.localPosition.x) > 1e-5f || Mathf.Abs(_graphRoot.localPosition.z) > 1e-5f))
+            {
+                var pos = _graphRoot.localPosition;
+                _defaultOriginOffsetMeters = new Vector2(pos.x, pos.z);
+                if (_graphRoot.localScale.x > 0f)
+                {
+                    _defaultMetersPerUnit = ClampScale(_graphRoot.localScale.x);
+                }
+            }
+
+            _runtimeOffsetMeters = _defaultOriginOffsetMeters;
+            _runtimeMetersPerUnit = ClampScale(_defaultMetersPerUnit);
+            HasSavedOverride = false;
+
+            if (!_applyCalibrationOnAwake)
+            {
+                return;
+            }
+
+            if (_loadSavedCalibrationOnAwake
+                && CalibrationPersistence.TryLoad(_targetId, GetDefaultSignature(), out var savedOffset, out var savedScale))
+            {
+                _runtimeOffsetMeters = savedOffset;
+                _runtimeMetersPerUnit = ClampScale(savedScale);
+                HasSavedOverride = true;
+            }
+
+            ApplyTransformToGraphRoot();
+        }
+
+        private void ApplyTransformToGraphRoot()
+        {
+            if (_graphRoot == null)
+            {
+                return;
+            }
+
+            _graphRoot.localPosition = new Vector3(_runtimeOffsetMeters.x, _surfaceLiftMeters, _runtimeOffsetMeters.y);
+            _graphRoot.localRotation = Quaternion.identity;
+            _graphRoot.localScale = Vector3.one * _runtimeMetersPerUnit;
+        }
+
+        private static float ClampScale(float scale)
+        {
+            if (float.IsNaN(scale) || float.IsInfinity(scale) || scale <= 0f)
+            {
+                return 0.01f;
+            }
+
+            return Mathf.Clamp(scale, MinMetersPerUnit, MaxMetersPerUnit);
         }
 
         private void HandleTargetStatusChanged(ObserverBehaviour behaviour, TargetStatus targetStatus)

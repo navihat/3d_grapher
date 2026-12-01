@@ -1,0 +1,28 @@
+{
+    "name": "Grapher.Tracking.Tests",
+    "rootNamespace": "Grapher.Tracking.Tests",
+    "references": [
+        "Grapher.Core",
+        "Grapher.Tracking",
+        "Grapher.Tracking.Editor",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "VuforiaScripts"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Vuforia.Unity.Engine.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
