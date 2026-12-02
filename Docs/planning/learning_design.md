@@ -1,243 +1,184 @@
 # Bộ bài POE – Diện tích hình phẳng và thể tích khối tròn xoay quanh Ox
 
-Sprint 3 · Hùng (S2-14, S2-15) · Bản nháp để Thái review · Căn cứ: SGK Toán 12 tập 2 (Kết nối tri thức), Bài 13, mục 1a (diện tích hình phẳng giới hạn bởi một đồ thị, trục hoành, x = a, x = b) và mục 2b (thể tích khối tròn xoay)
+**Ngày thực hiện:** 02/12/2026 · **Người thực hiện:** Hùng
+
+Sprint 3 · Hùng · Bản điều chỉnh 3 dạng bài · Căn cứ: SGK Toán 12 tập 2 (Kết nối tri thức), Bài 13: mục 1a (diện tích hình phẳng giới hạn bởi một đồ thị, trục hoành, $x = a$, $x = b$), mục 1b (diện tích hình phẳng giới hạn bởi hai đồ thị, $x = a$, $x = b$) và mục 2b (thể tích khối tròn xoay).
+
+File này bao gồm mục tiêu học tập và 3 bài tập theo hướng POE
 
 ## Mục tiêu học tập
 
-Mục tiêu bám theo phần "Kiến thức, kĩ năng" của Bài 13 (dùng tích phân tính diện tích hình phẳng và thể tích vật thể) và hai công thức trong khung kiến thức của SGK: S = ∫ₐᵇ |f(x)| dx (mục 1a) và V = π∫ₐᵇ f²(x) dx (mục 2b). Bộ bài gồm 4 bài; mỗi mục tiêu gắn với những bài đo nó.
+Mục tiêu bám theo phần "Kiến thức, kĩ năng" của Bài 13 (dùng tích phân tính diện tích hình phẳng và thể tích vật thể) cùng các công thức trọng tâm: $S = \int_a^b |f(x)|\,dx$, $S = \int_a^b |f(x) - g(x)|\,dx$ và $V = \pi \int_a^b f^2(x)\,dx$ (mở rộng sang khối tròn xoay có lõi rỗng $V = \pi \int_a^b \left[f^2(x) - g^2(x)\right]\,dx$ khi $f(x) \ge g(x) \ge 0$). Bộ bài gồm 3 bài đại diện cho 3 dạng toán; mỗi mục tiêu gắn với các bài đo tương ứng.
 
 | Mục tiêu | Nội dung | Bằng chứng đạt | Bài đo |
-| --- | --- | --- | --- |
-| MT1 | Xác định miền phẳng giới hạn bởi y = f(x), trục Ox, x = a, x = b từ đồ thị hoặc công thức; tìm các điểm đồ thị cắt Ox trong \[a; b\] | Nêu đúng a, b và các điểm f(x) = 0 trong \[a; b\] (nếu có) | 1, 2, 4 |
-| MT2 | Lập và tính S = ∫ₐᵇ \|f(x)\| dx: bỏ dấu giá trị tuyệt đối khi f không đổi dấu, tách đoạn tại nghiệm khi f đổi dấu; phân biệt S với ∫ₐᵇ f(x) dx | S đúng; giải thích được vì sao S khác ∫f khi f đổi dấu | 1, 2 |
-| MT3 | Mô tả khối tròn xoay tạo thành khi quay miền quanh Ox; dự đoán hoặc so sánh thể tích | Dự đoán đúng hình dạng hoặc kết quả so sánh, kèm lý do | 3, 4 |
-| MT4 | Giải thích mặt cắt vuông góc với Ox là hình tròn bán kính f(x), diện tích S(x) = πf²(x); lập và tính V = π∫ₐᵇ f²(x) dx | Nêu đúng bán kính; V đúng | 3, 4 |
-| MT5 | Phân biệt công thức diện tích với công thức thể tích; phát hiện và sửa lời giải sai | Chỉ ra lỗi thiếu bình phương và giải thích; sửa đúng | 3 |
+| :--- | :--- | :--- | :--- |
+| MT1 | Xác định miền phẳng giới hạn bởi một đồ thị $y = f(x)$ với trục $Ox$ hoặc bởi hai đồ thị $y = f(x)$, $y = g(x)$ trên $[a; b]$; tìm giao điểm trong $[a; b]$ để xét dấu $f(x)$ hoặc $f(x) - g(x)$ | Nêu đúng cận $a, b$, vị trí tương đối giữa đồ thị với $Ox$ (hoặc giữa hai đồ thị) và nghiệm cắt nhau trên $[a; b]$ | 1, 3 |
+| MT2 | Lập và tính đúng diện tích hình phẳng $S = \int_a^b \lvert f(x) \rvert\,dx$ (tách đoạn tại nghiệm khi $f$ đổi dấu) và $S = \int_a^b \lvert f(x) - g(x) \rvert\,dx$; phân biệt $S$ với tích phân không có dấu giá trị tuyệt đối | Tính đúng $S$; giải thích được vì sao phải giữ dấu giá trị tuyệt đối khi hàm số đổi dấu | 1, 3 |
+| MT3 | Mô tả khối tròn xoay tạo thành khi quay miền phẳng quanh trục $Ox$ (khối đặc hoặc khối có lõi rỗng bên trong); dự đoán hoặc so sánh thể tích | Dự đoán đúng hình dạng khối, cấu trúc đặc/rỗng hoặc kết quả so sánh, kèm lý do | 2, 3 |
+| MT4 | Xác định mặt cắt vuông góc với $Ox$ (hình tròn bán kính $f(x)$ hoặc hình vành khăn bán kính ngoài $f(x)$, bán kính trong $g(x)$); lập và tính đúng thể tích $V$ | Nêu đúng bán kính mặt cắt, diện tích mặt cắt $S(x)$ và tính đúng $V$ | 2, 3 |
+| MT5 | Phát hiện và giải thích bản chất hình học đằng sau các lỗi sai thường gặp (bỏ dấu giá trị tuyệt đối, quên bình phương bán kính, hoặc viết nhầm $\pi(f - g)^2$ thay vì $\pi(f^2 - g^2)$) | Chỉ ra đúng lỗi sai trong công thức tích phân, giải thích bằng hình học/mặt cắt và sửa lại đúng | 1, 2, 3 |
 
-**Tiêu chí đạt chung:** đúng ít nhất 4/5 câu trong bài test sau (mỗi câu ứng với một mục tiêu), trong đó phải có MT2 và MT4. Việc nhận diện đúng hình AR hoặc đọc kết quả từ ứng dụng không phải bằng chứng duy nhất.
-
-## Lập luận lý thuyết học tập
-
-Thái (S2-25) · Bản nháp chờ Hùng review
-
-**Khó khăn cần giải quyết.** Học sinh thường thuộc công thức V = π∫ₐᵇ f²(x) dx nhưng không giải thích được vì sao có π và bình phương, hay vì sao tích phân lại là thể tích. Các nghiên cứu về hiểu tích phân cho thấy học sinh làm được phép tính nhưng ít người hiểu tích phân là giới hạn của tổng các phần nhỏ (Orton, 1983; Sealey, 2014). Với khối tròn xoay còn thêm một bước khó: phải tưởng tượng được khối 3D từ một hình phẳng 2D in trên giấy. Ba lý thuyết dưới đây giải thích vì sao các tính năng của app giúp được ở chỗ này. Đây cũng là câu trả lời cho hạn chế mà tổng quan IJLTER nêu ra ([research-notes.md](research-notes.md), mục 1): nhiều app AR chỉ gây "hiệu ứng wow", không có khung sư phạm.
-
-### 1. Đa biểu diễn (Ainsworth)
-
-Ainsworth (2006) đưa ra khung DeFT, theo đó dùng nhiều biểu diễn cùng lúc có ba chức năng: **bổ sung** cho nhau (mỗi biểu diễn cho thấy điều mà biểu diễn khác không cho thấy), **ràng buộc** cách hiểu (biểu diễn quen thuộc giúp đọc biểu diễn lạ) và **xây dựng hiểu biết sâu hơn** khi người học tự nối các biểu diễn với nhau. Ainsworth cũng chỉ ra cái giá: người học phải hiểu từng biểu diễn và phải chuyển được giữa chúng; nếu không được hỗ trợ, họ thường xem từng biểu diễn riêng lẻ mà không nối lại.
-
-Bài này có bốn biểu diễn của cùng một đại lượng: công thức f(x) và tích phân, đồ thị và miền phẳng trên giấy, khối tròn xoay 3D, và tổng các đĩa mỏng.
-
-| Chức năng (Ainsworth) | Tính năng của app | Mục tiêu |
-| --- | --- | --- |
-| Bổ sung | Phiếu in giữ đồ thị 2D và miền phẳng (đọc được a, b, nghiệm); AR thêm khối 3D, cho thấy hình dạng khối mà hình phẳng không cho thấy | MT1, MT3 |
-| Ràng buộc | Khối AR mọc lên từ đúng miền phẳng in sẵn, trục Ox của khối trùng trục Ox in (Gate 1: lệch ≤ 2–3 mm), nên học sinh dùng đồ thị quen thuộc để đọc khối lạ | MT3 |
-| Xây dựng hiểu biết sâu | **Thanh chọn x:** tô cùng lúc điểm (x; f(x)) trên đồ thị và mặt cắt tròn bán kính f(x) trên khối, kèm giá trị πf²(x). Học sinh thấy bán kính mặt cắt chính là tung độ của đồ thị, từ đó giải thích được vì sao phải bình phương | MT4, MT5 |
-| Xây dựng hiểu biết sâu | **Thanh trượt n đĩa:** chồng n đĩa mỏng, đĩa thứ i có thể tích π·f(xᵢ)²·Δx; tăng n thì chồng đĩa khớp dần với khối và tổng tiến tới giá trị tích phân. Đây là cầu nối giữa tổng Riemann và công thức tích phân (Sealey, 2014) | MT4 |
-
-Để giảm cái giá chuyển đổi biểu diễn mà Ainsworth cảnh báo, app **liên kết động** các biểu diễn (kéo một thanh, mọi biểu diễn cập nhật cùng lúc) và không đưa thêm biểu diễn ngoài bốn loại trên.
-
-### 2. Học đa phương tiện (Mayer) và mã hóa kép (Paivio)
-
-Theo thuyết mã hóa kép, thông tin bằng lời và bằng hình được xử lý ở hai hệ riêng; khi cả hai hệ cùng được dùng và nối với nhau thì nhớ và hiểu tốt hơn (Paivio, 1986). Mayer (2009) xây thuyết học đa phương tiện trên ý này, cộng thêm hai giả định: mỗi kênh có sức chứa giới hạn, và người học phải chủ động chọn, sắp xếp, tích hợp thông tin. Từ đó Mayer rút ra các nguyên tắc thiết kế; app dùng những nguyên tắc sau:
-
-| Nguyên tắc (Mayer, 2009) | Nội dung | Tính năng của app |
-| --- | --- | --- |
-| Liền kề không gian | Chữ và hình liên quan đặt sát nhau | Đồ thị và khối nổi ngay trên đề bài in trên phiếu, không phải nhìn qua lại giữa sách và màn hình khác. Đây cũng là cách tránh hiệu ứng chia tách chú ý (split-attention) của thuyết tải nhận thức (Sweller và cộng sự, 1998) |
-| Liền kề thời gian | Lời và hình xuất hiện cùng lúc | Khi kéo thanh chọn x, giá trị f(x) và πf²(x) hiện ngay cạnh mặt cắt, cùng lúc mặt cắt thay đổi |
-| Báo hiệu | Làm nổi phần quan trọng | Tô màu miền phẳng; Bài 2 tô hai phần trên và dưới Ox hai màu; làm nổi mặt cắt đang chọn |
-| Mạch lạc | Bỏ chi tiết không phục vụ mục tiêu | Không có hiệu ứng trang trí, không xoay khối tự động; chỉ hiện những hình phục vụ câu hỏi của bài (ví dụ khung trụ mờ ở Bài 3 chỉ để so sánh thể tích) |
-| Phân đoạn | Chia bài thành bước do người học điều khiển nhịp | Mỗi bài đi theo bốn bước Dự đoán → Quan sát → Giải thích → Lập tích phân; học sinh tự bấm sang bước sau |
-
-### 3. Dự đoán – Quan sát – Giải thích (POE)
-
-POE do White và Gunstone (1992) đề xuất để thăm dò hiểu biết của người học: người học **dự đoán** kết quả và nêu lý do, **quan sát** điều xảy ra, rồi **giải thích** chỗ khác nhau giữa dự đoán và quan sát. Dự đoán trước buộc học sinh lộ ra quan niệm sẵn có; khi quan sát mâu thuẫn với dự đoán, học sinh có lý do để sửa quan niệm. Kearney (2004) dùng POE với video và mô phỏng trên máy tính và thấy hình thức này giúp học sinh trao đổi, xem lại quan niệm của mình; đây là trường hợp gần với app vì phần "quan sát" cũng do phần mềm đảm nhiệm.
-
-| Bước POE | Tính năng của app | Ví dụ trong bộ bài |
-| --- | --- | --- |
-| Dự đoán | 3 câu trắc nghiệm (kết quả + lý do); **app khóa hình AR cho tới khi học sinh nộp dự đoán**, để học sinh không xem rồi mới "đoán" | Bài 3: khối có hình dạng gì, thể tích khoảng bao nhiêu phần hình trụ |
-| Quan sát | Hiện khối, thanh chọn x, thanh trượt n đĩa, hình so sánh (tam giác OAB, khung trụ) | Bài 1: so độ cao đồ thị với đoạn OB tại cùng x |
-| Giải thích | Câu hỏi mở đối chiếu dự đoán với điều thấy được; chấm theo rubric Đúng / Một phần / Sai | Bài 2: vì sao ∫sin x dx = 0 mà diện tích dương |
-| Lập tích phân (bước thêm của nhóm) | Ô nhập tích phân và đáp số; app chấm và chỉ ra bước sai (quên bình phương, quên π, sai cận); không hiện đáp án trước khi nộp | Bài 3: tìm lỗi thiếu bình phương trong lời giải mẫu |
-
-Bước thứ tư được thêm vì POE gốc dừng ở giải thích, còn mục tiêu MT2, MT4 yêu cầu học sinh lập và tính được tích phân. Các lời giải "tự nhiên nhưng sai" (Bài 2: tính ∫f thay vì ∫|f|; Bài 3: thiếu bình phương) được chọn có chủ đích để dự đoán của học sinh có khả năng sai, tạo ra mâu thuẫn mà bước Quan sát giải quyết.
-
-### Tóm tắt: tính năng → lý thuyết → mục tiêu
-
-| Tính năng | Lý thuyết | Mục tiêu |
-| --- | --- | --- |
-| Đồ thị và khối AR trùng hệ trục in trên phiếu | Đa biểu diễn (ràng buộc); liền kề không gian | MT1, MT3 |
-| Tô miền, tô hai màu theo dấu f | Báo hiệu | MT1, MT2 |
-| Thanh chọn x: điểm trên đồ thị ↔ mặt cắt πf²(x) | Đa biểu diễn (xây dựng hiểu biết); liền kề thời gian | MT4, MT5 |
-| Thanh trượt n đĩa mỏng | Đa biểu diễn (tổng Riemann ↔ tích phân) | MT4 |
-| Khóa AR đến khi nộp dự đoán | POE (dự đoán) | MT3 |
-| Câu hỏi giải thích + rubric | POE (giải thích) | MT2, MT5 |
-| Chấm tích phân, chỉ ra bước sai | POE (bước lập tích phân); phản hồi theo lỗi cụ thể | MT2, MT4, MT5 |
-| Bốn bước, học sinh tự sang bước | Phân đoạn; mạch lạc | tất cả |
-
-**Giới hạn và cách kiểm chứng.** Các lý thuyết trên chỉ cho biết thiết kế có cơ sở, không chứng minh app hiệu quả. Nhóm sẽ kiểm chứng bằng bài test trước/sau theo 5 mục tiêu và thang SUS với 5–10 bạn cùng lớp (xem `DECISIONS.md`, 08/11). Mẫu nhỏ và người thử đã học tích phân, nên kết quả chỉ mang tính gợi ý; bài test cần có câu đủ khó (giải thích vì sao bình phương, phát hiện lời giải sai) để tránh đạt điểm tối đa ngay từ đầu.
-
-### Tài liệu tham khảo
-
-- Ainsworth, S. (2006). DeFT: A conceptual framework for considering learning with multiple representations. *Learning and Instruction, 16*(3), 183–198.
-- Kearney, M. (2004). Classroom use of multimedia-supported predict–observe–explain tasks in a social constructivist learning environment. *Research in Science Education, 34*(4), 427–453.
-- Mayer, R. E. (2009). *Multimedia learning* (2nd ed.). Cambridge University Press.
-- Orton, A. (1983). Students' understanding of integration. *Educational Studies in Mathematics, 14*(1), 1–18.
-- Paivio, A. (1986). *Mental representations: A dual coding approach*. Oxford University Press.
-- Sealey, V. (2014). A framework for characterizing student understanding of Riemann sums and definite integrals. *Journal of Mathematical Behavior, 33*, 230–249.
-- Sweller, J., van Merriënboer, J. J. G., & Paas, F. G. W. C. (1998). Cognitive architecture and instructional design. *Educational Psychology Review, 10*(3), 251–296.
-- White, R. T., & Gunstone, R. F. (1992). *Probing understanding*. Falmer Press.
+**Tiêu chí đạt chung:** Đúng ít nhất 4/5 câu trong bài kiểm tra đánh giá sau hoạt động (mỗi câu ứng với một mục tiêu), trong đó bắt buộc đạt MT2 và MT4. Việc quan sát mô hình AR đóng vai trò hỗ trợ trực quan, không thay thế cho lập luận giải thích và tính toán tích phân.
 
 ## Cách dùng
 
-Mỗi bài đi theo bốn bước: **Dự đoán (Predict)** → **Quan sát (Observe)** → **Giải thích (Explain)** → **Lập tích phân và nộp đáp số**. Mỗi bài có 3 câu dự đoán trắc nghiệm; học sinh nộp dự đoán xong, app mới hiện hình AR. App không hiện đáp án trước khi học sinh nộp lời giải.
+Mỗi bài đi theo bốn bước: **Dự đoán (Predict)** $\rightarrow$ **Quan sát (Observe)** $\rightarrow$ **Giải thích (Explain)** $\rightarrow$ **Lập tích phân và nộp đáp số**. Mỗi bài có 3 câu dự đoán trắc nghiệm; học sinh nộp xong phần dự đoán thì ứng dụng mới mở khóa mô hình AR và không hiển thị đáp án trước khi học sinh nộp lời giải.
 
-Với mọi bài: hình phẳng giới hạn bởi đồ thị y = f(x) liên tục trên \[a; b\], trục Ox và hai đường thẳng x = a, x = b. Phần A (Bài 1, 2) tính diện tích theo công thức SGK S = ∫ₐᵇ |f(x)| dx. Phần B (Bài 3, 4; SGK yêu cầu f(x) ≥ 0 trên \[a; b\]) quay hình phẳng quanh trục Ox và tính V = π∫ₐᵇ f²(x) dx.
+| Bài | Dạng bài | Hàm, cận | Nguồn SGK | Mục tiêu | Đáp án |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Diện tích (1 đồ thị và trục $Ox$) | $y = \sin x$, $[0; 2\pi]$ | Ví dụ 2 (H.4.14) | MT1, MT2, MT5 | $S = 4$ ($\int_0^{2\pi} \sin x\,dx = 0$) |
+| 2 | Thể tích khối tròn xoay (1 đồ thị và trục $Ox$) | $y = 2x - x^2$, $[0; 2]$ | Bài tập 4.17 | MT3, MT4, MT5 | $V = \frac{16\pi}{15}$ |
+| 3 | Cả diện tích và thể tích (giới hạn bởi 2 đồ thị) | $y = \sqrt{x}$, $y = x^2$, $[0; 1]$ | Bài tập 4.15d | MT1, MT2, MT3, MT4, MT5 | $S = \frac{1}{3}$; $V = \frac{3\pi}{10}$ |
 
-| Bài | Hàm, cận | Nguồn SGK | Mục tiêu | Đáp án |
-| --- | --- | --- | --- | --- |
-| 1 | y = x³, \[0; 2\] | Ví dụ 1 (H.4.13) | MT1, MT2 | S = 4 |
-| 2 | y = sin x, \[0; 2π\] | Ví dụ 2 (H.4.14) | MT1, MT2 | S = 4 (∫f = 0) |
-| 3 | y = 2x − x², \[0; 2\] | Bài tập 4.17 | MT3, MT4, MT5 | V = 16π/15 |
-| 4 | y = √(4 − x²), \[−2; 2\] | Ví dụ 8 (R = 2, H.4.27) | MT1, MT3, MT4 | V = 32π/3 |
+---
 
-## Phần A – Diện tích hình phẳng (SGK mục 1a)
+## Bài 1 – Diện tích hình phẳng giới hạn bởi một đồ thị và trục Ox (SGK Ví dụ 2)
 
-Hai bài đi từ trường hợp f không đổi dấu (Bài 1) đến trường hợp f đổi dấu (Bài 2), đúng mạch của SGK: Ví dụ 1 → Ví dụ 2. Bài 2 dùng một lời giải "tự nhiên nhưng sai" (tính ∫f(x)dx thay vì ∫|f(x)|dx), nên dự đoán trước giúp học sinh thấy vì sao SGK cần dấu giá trị tuyệt đối.
-
-### Bài 1 – Diện tích dưới đường cong so với tam giác (SGK Ví dụ 1)
-
-**Đề bài.** Cho hình phẳng giới hạn bởi đồ thị hàm số y = x³, trục hoành và hai đường thẳng x = 0, x = 2. Tam giác OAB có O(0; 0), A(2; 0), B(2; 8) được vẽ nét đứt và có diện tích 8. Yêu cầu: dự đoán diện tích miền so với tam giác OAB, giải thích dự đoán, rồi lập tích phân và tính diện tích S.
+**Đề bài.** Cho hình phẳng giới hạn bởi đồ thị hàm số $y = \sin x$, trục hoành và hai đường thẳng $x = 0$, $x = 2\pi$. Một bạn học sinh tính $\int_0^{2\pi} \sin x\,dx = -\cos x \Big|_0^{2\pi} = 0$ và kết luận diện tích hình phẳng bằng $0$. Yêu cầu: dự đoán và giải thích, rồi lập tích phân tính diện tích $S$ đúng.
 
 **Dự đoán (trước khi xem AR).**
 
-1. Diện tích miền được tô so với diện tích tam giác OAB:  
-   A. Lớn hơn  
-   B. Nhỏ hơn  
-   C. Bằng nhau
-2. Diện tích miền được tô chiếm khoảng bao nhiêu phần diện tích tam giác OAB?  
-   A. Gần cả tam giác  
-   B. Khoảng 3/4  
-   C. Khoảng một phần tư  
-   D. Khoảng một nửa
-3. Lý do nào giải thích đúng nhất dự đoán của em?  
-   A. Miền được tô và tam giác OAB có chung đáy OA và chung cận x = 2, nên diện tích bằng nhau.  
-   B. Tại mọi giá trị x trong (0; 2), đồ thị y = x³ cao hơn đoạn OB, nên miền được tô lớn hơn tam giác.  
-   C. Tại mọi giá trị x trong (0; 2), đồ thị y = x³ thấp hơn đoạn OB, nên miền được tô nằm trong tam giác.  
-   D. Đồ thị y = x³ tăng rất nhanh nên miền được tô có diện tích rất lớn.
+1. Kết luận $S = 0$ của bạn học sinh:
+   * A. Đúng, vì tích phân bằng $0$ thì diện tích hình phẳng bằng $0$
+   * B. Sai, vì hình phẳng vẫn có phần diện tích nằm dưới trục hoành nên $S > 0$
+   * C. Chưa đủ cơ sở để kết luận vì hàm $\sin x$ tuần hoàn
+2. Gọi $S_1$ là diện tích phần miền phía trên trục hoành. Diện tích $S$ của cả miền gấp mấy lần $S_1$?
+   * A. $0$ lần
+   * B. $1/2$ lần
+   * C. $1$ lần
+   * D. $2$ lần
+3. Lý do nào giải thích đúng nhất vì sao tích phân bằng $0$ nhưng diện tích khác $0$?
+   * A. Hai phần miền đối xứng qua điểm $(\pi; 0)$ nên tích phân trên hai đoạn trái dấu và triệt tiêu nhau, còn diện tích luôn cộng giá trị dương của cả hai phần.
+   * B. Phần miền phía dưới trục hoành nằm ở nửa mặt phẳng âm nên không được tính vào diện tích hình phẳng.
+   * C. Công thức tích phân chỉ áp dụng đúng cho nửa chu kỳ $[0; \pi]$, không áp dụng được trên cả đoạn $[0; 2\pi]$.
+   * D. Phần miền phía trên trục hoành rộng hơn nên bù trừ làm tích phân trên cả đoạn bằng $0$.
 
-**Quan sát (AR).** App tô miền phẳng và hiện tam giác OAB chồng lên đồ thị. Học sinh kéo thanh chọn x để so sánh độ cao của đồ thị với đoạn OB tại cùng một x.
+**Quan sát (AR).** Ứng dụng tô hai phần miền bằng hai màu khác nhau. Học sinh kéo thanh chọn $x$ để quan sát điểm đồ thị cắt trục hoành tại $x = \pi$ và so sánh độ cao hai phần tại các điểm đối xứng qua $x = \pi$ (ví dụ $x = \frac{\pi}{2}$ và $x = \frac{3\pi}{2}$).
 
-**Giải thích.** Tại x = 1, đồ thị cao bao nhiêu và đoạn OB cao bao nhiêu? Từ đó giải thích vì sao miền nhỏ hơn tam giác.
+**Giải thích.**
 
-**Lập tích phân.** Viết tích phân tính diện tích S theo công thức S = ∫|f(x)|dx và tính giá trị. Vì sao ở bài này có thể bỏ dấu giá trị tuyệt đối?
+* *Từ quan sát AR:* Đồ thị cắt trục hoành tại điểm nào trên $(0; 2\pi)$? Trên đoạn $[\pi; 2\pi]$, đồ thị nằm phía trên hay phía dưới trục hoành, nên tích phân $\int_\pi^{2\pi} \sin x\,dx$ mang dấu gì?
+* *Kết luận:* Nếu diện tích phần phía trên trục hoành là $2$, thì tích phân của phần phía dưới bằng bao nhiêu? Từ đó giải thích vì sao tổng $\int_0^{2\pi} \sin x\,dx = 0$ nhưng diện tích thực tế lại khác $0$ (và kiểm tra lại dự đoán ban đầu của em).
 
-**Đáp án Dự đoán.** 1. B; 2. D; 3. C.
-
-**Đáp án.** Nhỏ hơn, khoảng một nửa; đồ thị nằm phía dưới đoạn OB. Đường thẳng OB là y = 4x, và x³ ≤ 4x trên \[0; 2\] (vì x² ≤ 4). Vì x³ ≥ 0 trên \[0; 2\] nên |x³| = x³ và S = ∫₀² x³ dx = x⁴/4 |₀² = **4**, bằng một nửa diện tích tam giác OAB.
-
-**Rubric Explain.** Đúng: so sánh f(x) với đường thẳng OB tại một hoặc nhiều giá trị x (tại x = 1: 1 so với 4) và kết luận. Một phần: nói "đồ thị cong xuống nên nhỏ hơn" mà không so sánh số. Sai: kết luận bằng nhau vì cùng đáy và cùng cận.
-
-### Bài 2 – Một chu kỳ của sin x (SGK Ví dụ 2)
-
-**Đề bài.** Cho hình phẳng giới hạn bởi đồ thị hàm số y = sin x, trục hoành và hai đường thẳng x = 0, x = 2π. Một bạn học sinh tính ∫₀^{2π} sin x dx = −cos x |₀^{2π} = 0 và kết luận diện tích bằng 0. Yêu cầu: dự đoán và giải thích, rồi tính diện tích S đúng.
-
-**Dự đoán (trước khi xem AR).**
-
-1. Kết luận S = 0 của bạn học sinh:  
-   A. Đúng, vì tích phân bằng 0 thì diện tích bằng 0  
-   B. Sai, vì hình phẳng này có diện tích dương  
-   C. Chưa đủ cơ sở để kết luận
-2. Gọi S₁ là diện tích phần miền phía trên trục hoành. Diện tích S của cả miền gấp mấy lần S₁?  
-   A. 0 lần  
-   B. 1/2 lần  
-   C. 1 lần  
-   D. 2 lần
-3. Lý do nào giải thích đúng nhất vì sao tích phân bằng 0 nhưng diện tích khác 0?  
-   A. Hai phần miền có diện tích bằng nhau nhưng tích phân của chúng trái dấu nên cộng lại bằng 0; còn diện tích thì phải cộng cả hai phần.  
-   B. Phần miền phía dưới trục hoành không thuộc hình phẳng cần tính diện tích.  
-   C. Hàm sin x tuần hoàn nên tích phân trên một chu kỳ luôn bằng diện tích.  
-   D. Phần miền phía trên trục hoành có diện tích lớn hơn phần phía dưới.
-
-**Quan sát (AR).** App tô hai phần miền hai màu. Học sinh kéo thanh chọn x để thấy f(x) đổi dấu tại x = π và so sánh độ cao hai phần tại các điểm đối xứng qua x = π.
-
-**Giải thích.** Vì sao ∫₀^{2π} sin x dx = 0 mà hình phẳng vẫn có diện tích dương? Tích phân của nửa dưới trục hoành mang dấu gì?
-
-**Lập tích phân.** Tách S = ∫₀^{2π} |sin x| dx thành hai tích phân bỏ được dấu giá trị tuyệt đối và tính S.
+**Lập tích phân.** Tách $S = \int_0^{2\pi} |\sin x|\,dx$ thành hai tích phân bỏ được dấu giá trị tuyệt đối và tính $S$.
 
 **Đáp án Dự đoán.** 1. B; 2. D; 3. A.
 
-**Đáp án.** Không đồng ý; S gấp 2 lần S₁. sin x ≥ 0 trên \[0; π\] và sin x ≤ 0 trên \[π; 2π\], nên S = ∫₀^π sin x dx + ∫_π^{2π} (−sin x) dx = 2 + 2 = **4**. Hai phần có diện tích bằng nhau (mỗi phần 2); ∫ sin x dx trên hai đoạn là 2 và −2 nên triệt tiêu nhau, cho kết quả 0 của bạn học sinh.
+**Đáp án.** **B (Sai)**; $S$ gấp $2$ lần $S_1$. Đồ thị cắt trục hoành tại $x = \pi$; trên $[0; \pi]$ thì $\sin x \ge 0$ (nằm trên $Ox$), trên $[\pi; 2\pi]$ thì $\sin x \le 0$ (nằm dưới $Ox$) nên tích phân trên $[\pi; 2\pi]$ mang dấu âm. Hai phần đối xứng nhau nên tích phân lần lượt là $2$ và $-2$, cộng lại triệt tiêu bằng $0$. Khi tính diện tích phải lấy giá trị tuyệt đối:
 
-**Rubric Explain.** Đúng: nêu hai phần có diện tích 2 và 2, tích phân của chúng là 2 và −2 nên cộng lại bằng 0, còn diện tích phải lấy giá trị tuyệt đối trước khi cộng. Một phần: nói "phần dưới trục là số âm" mà không giải thích vì sao tổng bằng 0. Sai: kết luận S = 0.
+$$S = \int_0^{2\pi} |\sin x|\,dx = \int_0^\pi \sin x\,dx + \int_\pi^{2\pi} (-\sin x)\,dx = 2 + 2 = \mathbf{4}$$
 
-## Phần B – Khối tròn xoay quanh Ox (SGK mục 2b)
+**Rubric Explain.**
 
-Hai bài dùng công thức V = π∫ₐᵇ f²(x) dx. Ở cả hai bài f(x) ≥ 0 trên \[a; b\] như điều kiện của SGK, nên bán kính mặt cắt đúng bằng f(x).
+* *Đúng:* Nêu được tích phân trên $[\pi; 2\pi]$ mang dấu âm ($-2$) nên cộng với phần trên ($+2$) bị triệt tiêu thành $0$, còn diện tích phải cộng hai phần dương ($2 + 2 = 4$).
+* *Một phần:* Nêu được phần dưới trục hoành mang dấu âm nhưng chưa giải thích rõ sự triệt tiêu giữa hai phần bằng nhau.
+* *Sai:* Vẫn kết luận $S = 0$ hoặc cho rằng phần dưới trục hoành không có diện tích.
 
-### Bài 3 – Tìm lỗi sai (SGK Bài tập 4.17)
+---
 
-**Đề bài.** Cho hình phẳng giới hạn bởi parabol y = 2x − x², trục hoành và hai đường thẳng x = 0, x = 2. Quay hình phẳng này quanh trục Ox. Yêu cầu: dự đoán hình dạng khối và thể tích so với hình trụ, tìm lỗi sai trong lời giải dưới đây, rồi giải lại cho đúng. Một bạn học sinh viết lời giải: *V = π∫₀² (2x − x²) dx = π(x² − x³/3) |₀² = 4π/3*.
+## Bài 2 – Thể tích khối tròn xoay quanh trục Ox (SGK Bài tập 4.17)
 
-**Dự đoán.**
+**Đề bài.** Cho hình phẳng giới hạn bởi parabol $y = 2x - x^2$, trục hoành và hai đường thẳng $x = 0$, $x = 2$. Quay hình phẳng này quanh trục $Ox$. Yêu cầu: dự đoán hình dạng khối và thể tích so với hình trụ, tìm lỗi sai trong lời giải dưới đây, rồi giải lại cho đúng. Một bạn học sinh viết lời giải:
 
-1. Khối tạo thành có hình dạng nào?  
-   A. Hình nón  
-   B. Khối thắt lại ở giữa, như chiếc đồng hồ cát  
-   C. Hình trụ  
-   D. Khối phình ở giữa, thon dần về hai đầu
-2. So với hình trụ bán kính 1, chiều dài 2 (thể tích 2π), thể tích khối này khoảng bao nhiêu?  
-   A. Gần bằng  
-   B. Khoảng 3/4  
-   C. Khoảng một nửa  
-   D. Chưa đến một phần tư
-3. Lý do nào giải thích đúng nhất vì sao thể tích khối nhỏ hơn thể tích hình trụ?  
-   A. Bán kính của khối nhỏ hơn hoặc bằng 1 tại mọi x trong \[0; 2\] và chỉ bằng 1 tại một điểm.  
-   B. Chiều dài của khối ngắn hơn chiều dài của hình trụ.  
-   C. Khối là một phần của hình nón nên luôn nhỏ hơn hình trụ.  
-   D. Mặt cắt của khối là hình tròn còn mặt cắt của hình trụ là hình vuông.
+$$V = \pi \int_0^2 (2x - x^2)\,dx = \left.\pi\left(x^2 - \frac{x^3}{3}\right)\right|_0^2 = \frac{4\pi}{3}$$
 
-**Quan sát (AR).** App hiện khối và hình trụ bán kính 1, chiều dài 2 dạng khung mờ bao quanh để đối chiếu. Học sinh chọn mặt cắt tại x = 0,5; 1; 1,5 và đọc bán kính.
+**Dự đoán (trước khi xem AR).**
 
-**Giải thích.** Lời giải của bạn học sinh sai ở đâu? Vì sao bán kính phải được bình phương trong công thức thể tích?
+1. Khối tạo thành có hình dạng nào?
+   * A. Hình nón
+   * B. Khối thắt lại ở giữa, như chiếc đồng hồ cát
+   * C. Hình trụ
+   * D. Khối phình to ở giữa, thuôn nhọn dần về hai đầu
+2. So với hình trụ có bán kính đáy $R = 1$, chiều cao $h = 2$ (thể tích $2\pi$), thể tích khối này khoảng bao nhiêu?
+   * A. Gần bằng $2\pi$
+   * B. Khoảng $3/4$ thể tích hình trụ
+   * C. Khoảng $1/2$ thể tích hình trụ
+   * D. Chưa đến $1/4$ thể tích hình trụ
+3. Lý do nào giải thích đúng nhất vì sao thể tích khối nhỏ hơn thể tích hình trụ?
+   * A. Bán kính mặt cắt của khối nhỏ hơn $1$ tại hầu hết mọi điểm trên $[0; 2]$ và chỉ đạt bằng $1$ tại đúng $x = 1$.
+   * B. Chiều dài của khối tròn xoay dọc theo trục $Ox$ ngắn hơn chiều cao của hình trụ.
+   * C. Đường sinh của khối là đường cong parabol nên diện tích xung quanh luôn nhỏ hơn hình trụ.
+   * D. Mặt cắt của khối tròn xoay thay đổi hình dạng từ hình tròn sang hình elip ở hai đầu.
 
-**Lập tích phân.** Viết lại tích phân đúng và tính thể tích.
+**Quan sát (AR).** Ứng dụng hiển thị khối tròn xoay và hình trụ bán kính $1$, chiều dài $2$ dạng khung mờ bao quanh để đối chiếu. Học sinh chọn mặt cắt vuông góc với $Ox$ tại $x = 0{,}5$; $1$; $1{,}5$ và đọc bán kính.
+
+**Giải thích.**
+
+* *Từ quan sát AR:* Khi cắt khối bằng mặt phẳng vuông góc với trục $Ox$ tại hoành độ $x$, mặt cắt là hình gì và có bán kính $R(x)$ bằng bao nhiêu? Khi đó diện tích mặt cắt $S(x)$ tính theo công thức nào?
+* *Kết luận:* So sánh công thức diện tích mặt cắt $S(x)$ em vừa viết với biểu thức bên trong dấu tích phân ở lời giải của bạn học sinh: bạn đã làm thiếu thao tác gì và kết quả $\frac{4\pi}{3}$ thực chất là $\pi$ nhân với đại lượng nào?
+
+**Lập tích phân.** Viết lại tích phân đúng và tính thể tích $V$.
 
 **Đáp án Dự đoán.** 1. D; 2. C; 3. A.
 
-**Đáp án.** C: khối phình ở giữa và thon dần về hai đầu, bán kính lớn nhất là f(1) = 1. Thể tích khoảng một nửa thể tích hình trụ, nhỏ hơn hình trụ vì f(x) ≤ 1 trên \[0; 2\]. Lời giải của bạn sai vì dùng π∫f(x)dx thay vì π∫f²(x)dx: tích phân đó là π nhân với diện tích hình phẳng (vì f ≥ 0 trên \[0; 2\], S = ∫₀² (2x − x²) dx = 4/3), không phải thể tích. Đúng là V = π∫₀² (2x − x²)² dx = π∫₀² (4x² − 4x³ + x⁴) dx = π(32/3 − 16 + 32/5) = **16π/15** ≈ 3,35 (khoảng 53% của 2π).
+**Đáp án.**
 
-**Rubric Explain.** Đúng: chỉ ra lỗi thiếu bình phương và nêu được mặt cắt là hình tròn bán kính f(x) nên diện tích mặt cắt là πf²(x). Một phần: chỉ ra lỗi nhưng không giải thích. Sai: không phát hiện được lỗi.
+* *Nhận dạng & so sánh:* Khối phình ở giữa (bán kính lớn nhất $f(1) = 1$) và thuôn về hai đầu; thể tích khoảng một nửa thể tích hình trụ vì $f(x) \le 1$ trên $[0; 2]$.
+* *Chỉ ra lỗi sai:* Mặt cắt vuông góc với $Ox$ tại $x$ là hình tròn bán kính $R(x) = f(x) = 2x - x^2$, nên diện tích mặt cắt là $S(x) = \pi R^2(x) = \pi(2x - x^2)^2$. Bạn học sinh viết $\pi \int_0^2 (2x - x^2)\,dx$ là **quên bình phương bán kính** (thực chất bạn đã tính $\pi$ nhân với diện tích hình phẳng $S = \frac{4}{3}$, chứ không phải thể tích).
+* *Tính đúng:*
 
-### Bài 4 – Nửa hình tròn thành khối cầu (SGK Ví dụ 8, R = 2)
+$$V = \pi \int_0^2 (2x - x^2)^2\,dx = \pi \int_0^2 (4x^2 - 4x^3 + x^4)\,dx = \pi\left(\frac{32}{3} - 16 + \frac{32}{5}\right) = \mathbf{\frac{16\pi}{15}} \approx 3{,}35 \text{ (khoảng } 53\% \text{ của } 2\pi\text{)}$$
 
-**Đề bài.** Cho hình phẳng giới hạn bởi nửa đường tròn y = √(4 − x²), trục hoành và hai đường thẳng x = −2, x = 2. Quay hình phẳng này quanh trục Ox. Yêu cầu: dự đoán hình dạng khối tạo thành, giải thích, rồi tính thể tích khối đó.
+**Rubric Explain.**
 
-**Dự đoán.**
+* *Đúng:* Nêu được mặt cắt là hình tròn bán kính $f(x)$ nên diện tích mặt cắt phải là $\pi f^2(x)$, từ đó chỉ ra bạn học sinh bị thiếu bình phương.
+* *Một phần:* Chỉ ra được lỗi "thiếu bình phương" nhưng chưa giải thích được nguồn gốc bình phương đến từ công thức diện tích hình tròn $\pi R^2$.
+* *Sai:* Không phát hiện được lỗi sai trong công thức của bạn học sinh.
 
-1. Khối tạo thành có hình dạng nào?  
-   A. Hình trụ  
-   B. Hình cầu  
-   C. Hình nón  
-   D. Khối bầu dục dẹt
-2. Nếu quay cả hình tròn (thêm nửa phía dưới Ox) thay vì chỉ nửa phía trên, thể tích khối tạo thành thay đổi thế nào?  
-   A. Gấp đôi  
-   B. Giảm một nửa  
-   C. Không đổi
-3. Lý do nào giải thích đúng nhất vì sao quay nửa hình tròn phía trên Ox đã tạo ra cả khối này?  
-   A. Quay nửa hình tròn chỉ tạo ra nửa khối, nhưng thể tích vẫn tính được bằng công thức của cả khối.  
-   B. Nửa hình tròn phía trên và phía dưới Ox có cùng bán kính nên thể tích của chúng cộng lại thành một khối.  
-   C. Khi quay quanh Ox, chỉ các điểm nằm trên trục Ox mới tạo ra khối.  
-   D. Mỗi điểm của nửa đường tròn quay một vòng quanh Ox đã quét ra cả một đường tròn, nên các đường tròn đó phủ kín khối.
+---
 
-**Quan sát (AR).** App hiện khối và làm nổi mặt cắt tại x do học sinh chọn. Khi x tiến tới −2 hoặc 2, mặt cắt thu nhỏ dần về một điểm.
+## Bài 3 – Diện tích và thể tích của hình phẳng giới hạn bởi hai đồ thị (SGK Bài tập 4.15d)
 
-**Giải thích.** Vì sao quay nửa hình tròn đã đủ tạo ra khối cầu? Bán kính mặt cắt tại x bằng bao nhiêu?
+**Đề bài.** Cho hình phẳng $(H)$ giới hạn bởi đồ thị hai hàm số $y = \sqrt{x}$, $y = x^2$ và hai đường thẳng $x = 0$, $x = 1$. Khi tính thể tích khối tròn xoay sinh ra do quay $(H)$ quanh trục $Ox$, một bạn học sinh viết công thức $V = \pi \int_0^1 (\sqrt{x} - x^2)^2\,dx$. Yêu cầu: dự đoán cấu tạo khối và nhận xét công thức của bạn, giải thích qua quan sát AR, rồi lập tích phân tính cả diện tích $S$ của $(H)$ và thể tích $V$ của khối tròn xoay.
 
-**Lập tích phân.** Tính thể tích và đối chiếu với công thức 4πR³/3.
+**Dự đoán (trước khi xem AR).**
 
-**Đáp án Dự đoán.** 1. B; 2. C; 3. D.
+1. Khi quay hình phẳng $(H)$ quanh trục $Ox$, khối tròn xoay tạo thành có đặc điểm nào?
+   * A. Là một khối đặc hoàn toàn từ trục $Ox$ ra đến mặt ngoài.
+   * B. Là một khối có vỏ ngoài cong lồi và có lõi rỗng dạng phễu khoét sâu ở bên trong dọc theo trục $Ox$.
+   * C. Gồm hai khối nón đặc tách rời nhau ở hai đầu $x = 0$ và $x = 1$.
+   * D. Là một khối trụ rỗng có thành dày không đổi từ $x = 0$ đến $x = 1$.
+2. Công thức $V = \pi \int_0^1 (\sqrt{x} - x^2)^2\,dx$ của bạn học sinh so với thể tích thật của khối tròn xoay sẽ như thế nào?
+   * A. Bằng đúng thể tích thật, vì chiều cao của dải phẳng là $\sqrt{x} - x^2$ nên quay quanh $Ox$ tạo bán kính $\sqrt{x} - x^2$.
+   * B. Lớn hơn thể tích thật, vì lấy hiệu rồi bình phương làm tăng giá trị biểu thức.
+   * C. Nhỏ hơn thể tích thật, vì diện tích mặt cắt hình vành khăn $\pi(R^2 - r^2)$ lớn hơn diện tích hình tròn $\pi(R - r)^2$ khi $R > r > 0$.
+   * D. Bằng $0$, vì hai đồ thị cắt nhau tại $x = 0$ và $x = 1$.
+3. Lý do nào giải thích đúng nhất cách xác định diện tích mặt cắt $S(x)$ của khối tròn xoay này tại hoành độ $x \in (0; 1)$?
+   * A. Mặt cắt vuông góc với $Ox$ là hình tròn đặc có bán kính bằng khoảng cách giữa hai đồ thị: $R(x) = \sqrt{x} - x^2$.
+   * B. Mặt cắt vuông góc với $Ox$ là hình vành khăn giới hạn bởi đường tròn ngoài bán kính $R = \sqrt{x}$ và đường tròn trong bán kính $r = x^2$, nên $S(x) = \pi R^2 - \pi r^2$.
+   * C. Mặt cắt vuông góc với $Ox$ là hình vành khăn giới hạn bởi đường tròn ngoài bán kính $R = x^2$ và đường tròn trong bán kính $r = \sqrt{x}$, nên $S(x) = \pi R^2 - \pi r^2$.
+   * D. Mặt cắt vuông góc với $Ox$ là hình chữ nhật có chiều rộng $\sqrt{x} - x^2$ và chiều dài $2\pi$.
 
-**Đáp án.** Khối cầu bán kính 2. Thể tích không đổi khi quay cả hình tròn (không cần quay thêm nửa phía dưới) vì mỗi điểm của nửa hình tròn quay một vòng đã quét ra toàn bộ đường tròn mặt cắt. Bán kính mặt cắt tại x là √(4 − x²). V = π∫₋₂² (4 − x²) dx = π(4x − x³/3) |₋₂² = **32π/3** ≈ 33,51, khớp 4πR³/3 với R = 2.
+**Quan sát (AR).**
 
-**Rubric Explain.** Đúng: nêu được mỗi điểm trên nửa đường tròn quay thành một đường tròn, hoặc mặt cắt là hình tròn bán kính √(4 − x²). Một phần: nói "vì đối xứng" mà không giải thích. Sai: cho rằng phải quay cả hình tròn.
+* *Bước 1 (Miền 2D):* Ứng dụng hiển thị miền phẳng $(H)$ giới hạn bởi đường cong trên $y = \sqrt{x}$ (màu xanh) và đường cong dưới $y = x^2$ (màu cam) trên $[0; 1]$. Học sinh kéo thanh trượt $x$ để quan sát đoạn thẳng đứng nối hai đồ thị có độ dài $h(x) = \sqrt{x} - x^2$.
+* *Bước 2 (Khối 3D & mặt cắt):* Học sinh bật chế độ quay $(H)$ quanh trục $Ox$ và cắt khối tại $x = 0{,}25$. Ứng dụng hiển thị mặt cắt hình **vành khăn** màu nổi bật (lõi giữa trống rỗng), đồng thời đặt cạnh đó một hình tròn đặc màu mờ có bán kính $R - r = \sqrt{0{,}25} - (0{,}25)^2 = 0{,}4375$ để so sánh trực tiếp độ rộng hai phần diện tích.
+
+**Giải thích.**
+
+* *Từ quan sát AR:* Trên khoảng $(0; 1)$, đồ thị nào nằm phía trên? Tại $x = 0{,}25$, bán kính ngoài $R$, bán kính trong $r$ của mặt cắt hình vành khăn bằng bao nhiêu, và diện tích mặt cắt hình vành khăn lớn hơn hay nhỏ hơn diện tích hình tròn bán kính $R - r$?
+* *Kết luận:* Viết biểu thức tổng quát diện tích mặt cắt $S(x)$ tại hoành độ $x \in [0; 1]$ và giải thích vì sao bạn học sinh viết $\pi(\sqrt{x} - x^2)^2$ là sai (đối chiếu với dự đoán câu 2 của em).
+
+**Lập tích phân.**
+
+1. Lập tích phân và tính diện tích hình phẳng $S$ của miền $(H)$.
+2. Lập tích phân và tính thể tích $V$ của khối tròn xoay tạo thành khi quay $(H)$ quanh trục $Ox$.
+
+**Đáp án Dự đoán.** 1. B; 2. C; 3. B.
+
+**Đáp án.**
+
+* *Nhận dạng & giải thích lỗi sai:* Trên $[0; 1]$, $\sqrt{x} \ge x^2 \ge 0$ (đồ thị $y = \sqrt{x}$ nằm trên $y = x^2$). Khi quay quanh $Ox$, khối tạo thành có lõi rỗng hình phễu bên trong. Tại $x = 0{,}25$, mặt cắt là hình vành khăn có bán kính ngoài $R = 0{,}5$, bán kính trong $r = 0{,}0625$, diện tích mặt cắt là $\pi(0{,}5^2 - 0{,}0625^2) \approx 0{,}246\pi$, lớn hơn diện tích hình tròn bán kính $R - r = 0{,}4375$ là $\pi(0{,}4375)^2 \approx 0{,}191\pi$. Bạn học sinh nhầm rằng quay đoạn thẳng độ dài $R - r$ quanh $Ox$ sẽ tạo ra hình tròn bán kính $R - r$, trong khi thực tế thể tích khối rỗng bằng hiệu thể tích khối ngoài và khối lõi trong: $S(x) = \pi R^2(x) - \pi r^2(x) = \pi\left[(\sqrt{x})^2 - (x^2)^2\right] = \pi(x - x^4)$.
+* *Tính diện tích $S$:*
+
+$$S = \int_0^1 \left|\sqrt{x} - x^2\right|\,dx = \int_0^1 \left(\sqrt{x} - x^2\right)\,dx = \left.\left(\frac{2}{3}x\sqrt{x} - \frac{x^3}{3}\right)\right|_0^1 = \frac{2}{3} - \frac{1}{3} = \mathbf{\frac{1}{3}}$$
+
+* *Tính thể tích $V$:*
+
+$$V = \pi \int_0^1 \left[(\sqrt{x})^2 - (x^2)^2\right]\,dx = \pi \int_0^1 (x - x^4)\,dx = \left.\pi\left(\frac{x^2}{2} - \frac{x^5}{5}\right)\right|_0^1 = \pi\left(\frac{1}{2} - \frac{1}{5}\right) = \mathbf{\frac{3\pi}{10}}$$
+
+**Rubric Explain.**
+
+* *Đúng:* Nêu được đồ thị $y = \sqrt{x}$ nằm trên $y = x^2$, mặt cắt vuông góc với $Ox$ là hình vành khăn có diện tích $\pi R^2 - \pi r^2 = \pi(x - x^4)$, từ đó giải thích được công thức $\pi(R - r)^2$ của bạn học sinh là sai (tính thiếu phần diện tích).
+* *Một phần:* Chỉ ra được khối có lõi rỗng hoặc công thức đúng phải là $\pi(f^2 - g^2)$ nhưng chưa giải thích được qua diện tích mặt cắt hình vành khăn.
+* *Sai:* Cho rằng công thức $\pi(\sqrt{x} - x^2)^2$ của bạn học sinh là đúng hoặc nhầm thứ tự hàm trên – hàm dưới.
