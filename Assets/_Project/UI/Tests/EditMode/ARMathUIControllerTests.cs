@@ -1,0 +1,204 @@
+using System.Collections.Generic;
+using Grapher.Core;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Grapher.UI.Tests
+{
+    public class ARMathUIControllerTests
+    {
+        private const string UxmlPath = "Assets/UI Toolkit/ARMathUI.uxml";
+
+        private GameObject _hostObject;
+        private ARMathUIController _controller;
+        private VisualElement _root;
+        private FakeTargetOrigin _targetOrigin;
+        private FakeGraphRenderer _graphRenderer;
+
+        [SetUp]
+        public void SetUp()
+        {
+            var tree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(UxmlPath);
+            Assert.That(tree, Is.Not.Null, $"Không tìm thấy {UxmlPath}");
+
+            _root = tree.CloneTree();
+            _hostObject = new GameObject("ARMathUIControllerTest");
+            _controller = _hostObject.AddComponent<ARMathUIController>();
+            _targetOrigin = new FakeTargetOrigin();
+            _graphRenderer = new FakeGraphRenderer();
+            _controller.SetDependencies(_targetOrigin, _graphRenderer);
+            _controller.Bind(_root);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            _controller.Unbind();
+            Object.DestroyImmediate(_hostObject);
+        }
+
+        [Test]
+        public void InitialState_ShowsStep1AndHidesHeaderActionButton()
+        {
+            Assert.That(_controller.CurrentStep, Is.EqualTo(ARMathUIStep.ScanWorksheet));
+            Assert.That(_root.Q<Label>("header-title").text, Is.EqualTo("1 • Quét phiếu"));
+            Assert.That(_root.Q("step-1-panel").ClassListContains("hidden"), Is.False);
+            Assert.That(_root.Q("step-2-panel").ClassListContains("hidden"), Is.True);
+            Assert.That(_root.Q("step-3-panel").ClassListContains("hidden"), Is.True);
+            Assert.That(_root.Q("scan-hint-pill").ClassListContains("hidden"), Is.False);
+            Assert.That(_root.Q("header-action-btn").ClassListContains("hidden"), Is.True);
+        }
+
+        [Test]
+        public void StartScan_WhenTargetTracked_AdvancesToStep2AndDrawsCurveAndArea()
+        {
+            _targetOrigin.IsTracked = true;
+
+            Submit(_root.Q<Button>("btn-start-scan"));
+
+            Assert.That(_controller.CurrentStep, Is.EqualTo(ARMathUIStep.SelectAxis));
+            Assert.That(_root.Q<Label>("header-title").text, Is.EqualTo("2 • Đồ thị & Chọn trục"));
+            Assert.That(_root.Q("step-2-panel").ClassListContains("hidden"), Is.False);
+            Assert.That(_root.Q("scan-hint-pill").ClassListContains("hidden"), Is.True);
+            Assert.That(_root.Q("header-action-btn").ClassListContains("hidden"), Is.False);
+            Assert.That(_root.Q("header-action-icon").ClassListContains("icon-settings"), Is.True);
+            Assert.That(_graphRenderer.DrawCallCount, Is.EqualTo(1));
+            Assert.That(_graphRenderer.Layers[GraphLayer.Curve], Is.True);
+            Assert.That(_graphRenderer.Layers[GraphLayer.Area], Is.True);
+            Assert.That(_graphRenderer.Layers[GraphLayer.Solid], Is.False);
+        }
+
+        [Test]
+        public void Step2_SelectOyShowsVietnameseNoticeAndBlocksContinueUntilOxSelected()
+        {
+            _targetOrigin.IsTracked = true;
+            _controller.ShowStep2();
+
+            Submit(_root.Q<Button>("card-oy"));
+
+            Assert.That(_controller.SelectedAxis, Is.EqualTo(RotationAxisOption.Oy));
+            Assert.That(_root.Q("card-oy").ClassListContains("axis-card--selected"), Is.True);
+            Assert.That(_root.Q("card-ox").ClassListContains("axis-card--selected"), Is.False);
+            Assert.That(_root.Q("feedback-banner").ClassListContains("hidden"), Is.False);
+
+            Submit(_root.Q<Button>("btn-continue"));
+            Assert.That(_controller.CurrentStep, Is.EqualTo(ARMathUIStep.SelectAxis));
+
+            Submit(_root.Q<Button>("card-ox"));
+            Submit(_root.Q<Button>("btn-continue"));
+
+            Assert.That(_controller.SelectedAxis, Is.EqualTo(RotationAxisOption.Ox));
+            Assert.That(_controller.CurrentStep, Is.EqualTo(ARMathUIStep.ExploreSolid));
+        }
+
+        [Test]
+        public void Step3_TabsStepperAndSlider_UpdateLayersAndDiskCount()
+        {
+            _targetOrigin.IsTracked = true;
+            _controller.ShowStep3();
+
+            Assert.That(_root.Q<Label>("header-title").text, Is.EqualTo("3 • Khối AR & Lát cắt (đĩa)"));
+            Assert.That(_root.Q("header-action-icon").ClassListContains("icon-menu"), Is.True);
+            Assert.That(_controller.ActiveViewMode, Is.EqualTo(SolidViewMode.Disks));
+            Assert.That(_controller.DiskCount, Is.EqualTo(ARMathUIController.DefaultDiskCount));
+            Assert.That(_root.Q<Label>("disk-count-label").text, Is.EqualTo("Số đĩa: n = 12"));
+            Assert.That(_graphRenderer.Layers[GraphLayer.DiskStack], Is.True);
+
+            Submit(_root.Q<Button>("btn-plus"));
+            Assert.That(_controller.DiskCount, Is.EqualTo(13));
+            Assert.That(_graphRenderer.DiskCount, Is.EqualTo(13));
+            Assert.That(_root.Q<Label>("disk-count-label").text, Is.EqualTo("Số đĩa: n = 13"));
+
+            Submit(_root.Q<Button>("btn-minus"));
+            Assert.That(_controller.DiskCount, Is.EqualTo(12));
+
+            _root.Q<SliderInt>("disk-slider").value = 24;
+            Assert.That(_controller.DiskCount, Is.EqualTo(24));
+            Assert.That(_graphRenderer.DiskCount, Is.EqualTo(24));
+
+            Submit(_root.Q<Button>("tab-mien"));
+            Assert.That(_controller.ActiveViewMode, Is.EqualTo(SolidViewMode.Area));
+            Assert.That(_root.Q("disk-controls").ClassListContains("hidden"), Is.True);
+            Assert.That(_root.Q("mode-hint-card").ClassListContains("hidden"), Is.False);
+            Assert.That(_graphRenderer.Layers[GraphLayer.Area], Is.True);
+            Assert.That(_graphRenderer.Layers[GraphLayer.DiskStack], Is.False);
+
+            Submit(_root.Q<Button>("tab-khoi"));
+            Assert.That(_controller.ActiveViewMode, Is.EqualTo(SolidViewMode.Solid));
+            Assert.That(_graphRenderer.Layers[GraphLayer.Solid], Is.True);
+            Assert.That(_graphRenderer.Layers[GraphLayer.Area], Is.False);
+        }
+
+        [Test]
+        public void Step3_EstablishIntegralButton_RaisesEvent()
+        {
+            _controller.ShowStep3();
+            var raised = false;
+            _controller.EstablishIntegralRequested += () => raised = true;
+
+            Submit(_root.Q<Button>("btn-integral"));
+
+            Assert.That(raised, Is.True);
+        }
+
+        private static void Submit(VisualElement target)
+        {
+            using var evt = NavigationSubmitEvent.GetPooled();
+            evt.target = target;
+            target.SendEvent(evt);
+        }
+
+        private sealed class FakeTargetOrigin : ITargetOrigin
+        {
+            public string TargetId => "test_target";
+            public Transform OriginTransform => null;
+            public bool IsTracked { get; set; }
+        }
+
+        private sealed class FakeGraphRenderer : IGraphRenderer
+        {
+            public readonly Dictionary<GraphLayer, bool> Layers = new Dictionary<GraphLayer, bool>();
+            public int DrawCallCount { get; private set; }
+            public int DiskCount { get; private set; } = 4;
+            public float SliceX { get; private set; }
+            public float SliceRadius => 1f;
+
+            public string Draw(string expression, float a, float b, Transform parent)
+            {
+                DrawCallCount++;
+                return null;
+            }
+
+            public string UpdateRange(float a, float b) => null;
+            public void SetParameter(string name, float value) { }
+
+            public string SetDiskCount(int count)
+            {
+                if (count < 4 || count > 32)
+                {
+                    return "Số đĩa phải từ 4 đến 32.";
+                }
+                DiskCount = count;
+                return null;
+            }
+
+            public string SetSlicePosition(float x)
+            {
+                SliceX = x;
+                return null;
+            }
+
+            public void SetLayerVisible(GraphLayer layer, bool visible)
+            {
+                Layers[layer] = visible;
+            }
+
+            public void Clear()
+            {
+                Layers.Clear();
+            }
+        }
+    }
+}

@@ -1,0 +1,114 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="ARMathUI.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+
+        <!-- Top Bar -->
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:Label name="header-title" text="1 • Quét phiếu" class="header-title" />
+            <ui:Button name="header-action-btn" text="" class="header-action-btn hidden">
+                <ui:VisualElement name="header-action-icon" class="header-action-icon icon-settings" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+
+        <!-- Transparent AR Camera Viewport -->
+        <ui:VisualElement name="ar-viewport" class="ar-viewport" picking-mode="Ignore">
+
+            <!-- Quick Popover Menu (opened from top-right action button in Step 2/3) -->
+            <ui:VisualElement name="popover-menu" class="popover-menu hidden">
+                <ui:Button name="btn-rescan" text="Quét lại phiếu" class="popover-item" />
+                <ui:Button name="btn-reset-graph" text="Đặt lại đồ thị" class="popover-item popover-item--last" />
+            </ui:VisualElement>
+
+            <!-- Floating Feedback / Error Banner (Vietnamese) -->
+            <ui:VisualElement name="feedback-banner" class="feedback-banner hidden" picking-mode="Ignore">
+                <ui:Label name="feedback-text" text="" class="feedback-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- Scan Hint Pill (Step 1) -->
+            <ui:VisualElement name="scan-hint-pill" class="scan-hint-pill" picking-mode="Ignore">
+                <ui:Label name="scan-hint-text" text="Đưa mã trên phiếu vào khung" class="scan-hint-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Bottom Sheet -->
+        <ui:VisualElement name="bottom-sheet" class="bottom-sheet">
+
+            <!-- MÀN 1: QUÉT PHIẾU -->
+            <ui:VisualElement name="step-1-panel" class="step-panel">
+                <ui:Label text="HƯỚNG DẪN" class="sheet-title" />
+                <ui:Label text="Đặt phiếu học tập trên mặt bàn phẳng, giữ điện thoại ổn định cho đến khi app nhận diện được mã." class="sheet-desc" />
+                <ui:VisualElement class="primary-btn-shell">
+                    <ui:VisualElement class="primary-btn-shadow" picking-mode="Ignore" />
+                    <ui:Button name="btn-start-scan" text="Bắt đầu quét" class="primary-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- MÀN 2: ĐỒ THỊ & CHỌN TRỤC -->
+            <ui:VisualElement name="step-2-panel" class="step-panel hidden">
+                <ui:Label text="CHỌN TRỤC QUAY CỦA BÀI TOÁN" class="sheet-title" />
+                <ui:VisualElement class="axis-cards-row">
+                    <ui:Button name="card-ox" text="" class="axis-card axis-card--selected">
+                        <ui:VisualElement class="check-badge" picking-mode="Ignore">
+                            <ui:VisualElement class="check-badge-icon" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="axis-diagram" picking-mode="Ignore">
+                            <ui:VisualElement name="icon-ox" class="axis-icon axis-icon--ox" picking-mode="Ignore" />
+                            <ui:Label text="Ox" class="axis-tag axis-tag--ox" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label text="Quay quanh&#10;trục Ox" class="axis-label" picking-mode="Ignore" />
+                    </ui:Button>
+
+                    <ui:Button name="card-oy" text="" class="axis-card">
+                        <ui:VisualElement class="check-badge" picking-mode="Ignore">
+                            <ui:VisualElement class="check-badge-icon" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="axis-diagram" picking-mode="Ignore">
+                            <ui:VisualElement name="icon-oy" class="axis-icon axis-icon--oy" picking-mode="Ignore" />
+                            <ui:Label text="Oy" class="axis-tag axis-tag--oy" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label text="Quay quanh&#10;trục Oy" class="axis-label" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="primary-btn-shell">
+                    <ui:VisualElement class="primary-btn-shadow" picking-mode="Ignore" />
+                    <ui:Button name="btn-continue" text="Tiếp tục" class="primary-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- MÀN 3: KHỐI AR & LÁT CẮT (ĐĨA) -->
+            <ui:VisualElement name="step-3-panel" class="step-panel hidden">
+                <ui:VisualElement class="segmented-control">
+                    <ui:Button name="tab-mien" text="Miền" class="segment-btn" />
+                    <ui:Button name="tab-khoi" text="Khối" class="segment-btn" />
+                    <ui:Button name="tab-latcat" text="Lát cắt / Đĩa" class="segment-btn segment-btn--active" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="disk-controls" class="disk-controls">
+                    <ui:Label text="Tăng số n để chia hình khối thành n đĩa" class="slider-title" />
+                    <ui:SliderInt name="disk-slider" low-value="4" high-value="32" value="12" show-input-field="false" class="custom-slider" />
+
+                    <ui:VisualElement class="stepper-row">
+                        <ui:Button name="btn-minus" text="" class="circle-btn">
+                            <ui:VisualElement class="stepper-icon stepper-icon--minus" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:Label name="disk-count-label" text="Số đĩa: n = 12" class="stepper-label" />
+                        <ui:Button name="btn-plus" text="" class="circle-btn">
+                            <ui:VisualElement class="stepper-icon stepper-icon--plus" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="mode-hint-card" class="mode-hint-card hidden">
+                    <ui:Label name="mode-hint-title" text="Chế độ quan sát" class="mode-hint-title" />
+                    <ui:Label name="mode-hint-desc" text="" class="mode-hint-desc" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="primary-btn-shell">
+                    <ui:VisualElement class="primary-btn-shadow" picking-mode="Ignore" />
+                    <ui:Button name="btn-integral" text="Lập tích phân" class="primary-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
