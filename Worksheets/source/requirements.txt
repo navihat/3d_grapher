@@ -1,0 +1,7 @@
+numpy>=1.26
+sympy>=1.12
+matplotlib>=3.8
+pillow>=10.0
+opencv-python>=4.9
+pydantic>=2.0
+pytest>=8.0
