@@ -14,8 +14,8 @@ namespace Grapher.Tracking
     [RequireComponent(typeof(ObserverBehaviour))]
     public class TargetOrigin : MonoBehaviour, ITargetOrigin
     {
-        public const float MinMetersPerUnit = 0.008f;
-        public const float MaxMetersPerUnit = 0.012f;
+        public const float MinMetersPerUnit = 0.005f;
+        public const float MaxMetersPerUnit = 0.050f;
         public const float DefaultSurfaceLiftMeters = 0.0005f;
 
         private static readonly List<TargetOrigin> ActiveInstances = new List<TargetOrigin>();
@@ -133,6 +133,15 @@ namespace Grapher.Tracking
                 _observer = GetComponent<ObserverBehaviour>();
             }
             return _observer != null ? _observer.TargetName : string.Empty;
+        }
+
+        /// <summary>
+        /// Trả về chiều rộng vật lý (mét) của ImageTargetBehaviour nếu có, ngược lại trả về 0.
+        /// </summary>
+        public float GetVuforiaTargetWidthMeters()
+        {
+            var imageTarget = _observer as ImageTargetBehaviour ?? GetComponent<ImageTargetBehaviour>();
+            return imageTarget != null ? imageTarget.GetSize().x : 0f;
         }
 
         /// <summary>

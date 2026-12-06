@@ -469,11 +469,11 @@ MonoBehaviour:
   RuntimeCollider: 0
   mTrackableName: ws-01
   mInitializedInEditor: 1
-  mDataSetPath: Vuforia/test3DGrapher.xml
-  mAspectRatio: 0.749765
+  mDataSetPath: Vuforia/3D_Grapher.xml
+  mAspectRatio: 0.74976665
   mImageTargetType: 0
   mWidth: 0.18
-  mHeight: 0.1349577
+  mHeight: 0.134958
   mRuntimeTexture: {fileID: 0}
   mMotionHint: 1
   mTrackingOptimization: 0
@@ -531,7 +531,7 @@ MonoBehaviour:
   mObserverBehaviour: {fileID: 1293244467}
   mHiddenRoot: {fileID: 0}
   mTargetName: ws-01
-  mDatasetName: Vuforia/test3DGrapher.xml
+  mDatasetName: Vuforia/3D_Grapher.xml
   mCastedBehaviour: {fileID: 1293244467}
   mMeshFilter: {fileID: 0}
   mMeshRenderer: {fileID: 0}
