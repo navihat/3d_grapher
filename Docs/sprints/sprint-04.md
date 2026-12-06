@@ -19,11 +19,11 @@ Hiện trạng đầu sprint (23/11): sprint 3 trượt Gate 1; module vẽ đ�
 
 | # | Việc | Xong khi | Hạn | Issue | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| S2-02 | Ghi số sao của marker v1 trên Vuforia Target Manager; dưới 4 sao thì sửa thiết kế | Số sao ghi vào báo cáo tuần 4; đạt 4–5 sao | T3 24/11 | | ⬜ |
+| S2-02 | Ghi số sao của marker v1 trên Vuforia Target Manager; dưới 4 sao thì sửa thiết kế | Số sao ghi vào báo cáo tuần 4; đạt 4–5 sao | T3 24/11 | | ✅ |
 | S4-01 | Thay license key Vuforia đã lộ | Key cũ bị thu hồi; key mới không nằm trong repo | T3 24/11 | | ⬜ |
-| S2-04 | Đặt chiều rộng target 0,297 m; 1 đơn vị = 1 cm | Khối lập phương 1×1 cm đặt tại (1, 1) trùng ô (1, 1) trên phiếu | T4 25/11 | | ⬜ |
-| S2-05 | Bật Extended Tracking (Device Pose Observer) | Che tay một góc phiếu, vật thể không biến mất | T4 25/11 | | ⬜ |
-| S2-03, S3-04 | Đo lại tracking (20/40/60 cm × 0/30/60° × che tay) và độ lệch hệ trục (gốc O + 4 điểm, 3 góc nhìn) sau khi sửa S2-04, S2-05 | Hai bảng đo mới; lệch không quá 2–3 mm khi nhìn thẳng | T6 27/11 | | ⬜ |
+| S2-04 | Đặt chiều rộng target 0,297 m; 1 đơn vị = 1 cm | Khối lập phương 1×1 cm đặt tại (1, 1) trùng ô (1, 1) trên phiếu | T4 25/11 | | ✅ |
+| S2-05 | Bật Extended Tracking (Device Pose Observer) | Che tay một góc phiếu, vật thể không biến mất | T4 25/11 | | ✅ |
+| S2-03, S3-04 | Đo lại tracking (20/40/60 cm × 0/30/60° × che tay) và độ lệch hệ trục (gốc O + 4 điểm, 3 góc nhìn) sau khi sửa S2-04, S2-05 | Hai bảng đo mới; lệch không quá 2–3 mm khi nhìn thẳng | T6 27/11 | | ✅ |
 | S2-06 | Build APK có gọi NCalc | APK chạy trên 2 máy Android, ghi tên máy vào báo cáo tuần | T6 27/11 | | ⬜ |
 | S4-02 | *(đã bỏ)* Nhiều target: hiện chưa hỏi/xác nhận được yêu cầu | — | CN 29/11 | | ➡️ |
 

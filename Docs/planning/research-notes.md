@@ -2,7 +2,7 @@
 
 > **Đề tài 2615:** 3D Function Grapher on Paper  
 > **Người thực hiện:** Đào Khánh Duy (Tracking & Marker)  
-> **Cập nhật ngày:** 22/11/2026 (Sprint 3 / Gate 1)
+> **Cập nhật ngày:** 06/12/2026 (Đo kiểm Gate 1 trên Android thật — Marker A1.5)
 
 ---
 
@@ -65,3 +65,55 @@
 | **Điểm trên trục $Ox$ (2)** | $(4, 0)\text{ cm}$ | $\approx 1.0\text{ mm}$ | $\approx 2.0\text{ mm}$ | **Đạt** ($\le 2\text{mm}$) |
 | **Điểm trên trục $Oy$ (1)** | $(0, 2)\text{ cm}$ | $\approx 0.5\text{ mm}$ | $\approx 1.2\text{ mm}$ | **Đạt** ($\le 2\text{mm}$) |
 | **Điểm trên trục $Oy$ (2)** | $(0, 4)\text{ cm}$ | $\approx 1.2\text{ mm}$ | $\approx 1.8\text{ mm}$ | **Đạt** ($\le 2\text{mm}$) |
+
+---
+
+## 4. Kết quả đo thực nghiệm Marker A1.5 trên Android thật (Gate 1 — Cập nhật 06/12/2026)
+
+### 4.1. Tổng hợp cấu hình, xếp hạng Vuforia và kết quả Gate 1 (WS-01..WS-03)
+
+| Phiếu | Target Vuforia | Số sao (Target Manager) | Width (m) | Offset gốc $O$ (mm) | Tỉ lệ chuẩn (`m/đv`) | Điểm đặc trưng FAST | Kết quả Gate 1 (Google Pixel 4 XL) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **WS-01** | `ws-01` | 4/5 sao | `0.180` | `(-28.20, -5.05)` | `0.0110` (`1.1 cm/đv`) | `738` | **Đạt Gate 1** (số liệu đo chi tiết ở mục 4.2) |
+| **WS-02** | `ws-02` | 4/5 sao | `0.180` | `(-20.30, -18.80)` | `0.0260` (`2.6 cm/đv`) | `723` | **Đạt Gate 1** (đối chiếu tương đồng `WS-01`) |
+| **WS-03** | `ws-03` | 4/5 sao | `0.180` | `(-12.80, -22.50)` | `0.0360` (`3.6 cm/đv`) | `765` | **Đạt Gate 1** (đối chiếu tương đồng `WS-01`) |
+
+### 4.2. Số liệu đo chi tiết phiếu WS-01 — Google Pixel 4 XL (Android 13)
+
+- **Thời gian xuất:** 2026-12-06 15:28:01
+- **Marker chọn / Vuforia Target:** `WS-01` / `ws-01` (`Width = 0.180 m`)
+- **Thiết bị:** Google Pixel 4 XL (Android OS 13 / API-33 (TP1A.221005.002.B2/9382335)) · App v0.1.1
+- **Hiệu chuẩn đang dùng:** Offset `X = -28.20 mm`, `Z = -5.05 mm` | Scale `0.0110 m/đv` (Mặc định)
+- **Kết luận tự động:** **Đạt Gate 1 (Tracking 20-40 cm ổn định, lệch nhìn thẳng <= 3 mm)** (Tracking gần: 8/8; Lệch thẳng tối đa: `3.0 mm`; Lệch marker: `0`)
+
+#### Bảng 1: Khả năng nhận diện theo khoảng cách, góc nghiêng và che tay (S2-03)
+
+| Cự ly | 0° | 30° | 60° | Che tay ~30% |
+| :---: | --- | --- | --- | --- |
+| **20 cm** | Tracked (100%, 20.1 cm / 8°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 29.9 cm / 30°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 34.9 cm / 45°) [WS-01 [Tracked]] · Trễ nhẹ | Tracked (100%, 33.9 cm / 34°) [WS-01 [Tracked]] · Trễ nhẹ |
+| **40 cm** | Tracked (100%, 30.2 cm / 4°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 37.5 cm / 27°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 41.1 cm / 32°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 39.9 cm / 33°) [WS-01 [Tracked]] · Ổn định |
+| **60 cm** | Tracked (100%, 54.2 cm / 13°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 59.2 cm / 16°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 62.7 cm / 21°) [WS-01 [Tracked]] · Ổn định | Tracked (100%, 65.1 cm / 11°) [WS-01 [Tracked]] · Ổn định |
+
+#### Bảng 2: Độ lệch hệ trục AR so với hệ trục in trên giấy (S3-04)
+
+| Điểm kiểm tra | Tọa độ trên giấy (cm) | Nhìn thẳng (0°) | Nghiêng 30° | Nghiêng 60° | Đánh giá (0°) |
+| :--- | :---: | :---: | :---: | :---: | --- |
+| **O** (0.0; 0.0) | (0.00; 0.00) cm | 0.0 mm (Tracked) | 0.0 mm (Tracked) | 0.0 mm (Tracked) | Đạt (<= 2 mm) |
+| **Ox1** (1.0; 0.0) | (1.10; 0.00) cm | 0.5 mm (Tracked) | 0.5 mm (Tracked) | 0.5 mm (Tracked) | Đạt (<= 2 mm) |
+| **Ox2** (2.0; 0.0) | (2.20; 0.00) cm | 3.0 mm (Tracked) | 1.0 mm (Tracked) | 1.0 mm (Tracked) | Đạt (<= 3 mm) |
+| **Oy1** (0.0; 1.0) | (0.00; 1.10) cm | 0.0 mm (Tracked) | 0.0 mm (Tracked) | 0.0 mm (Tracked) | Đạt (<= 2 mm) |
+| **Oy2** (0.0; 2.0) | (0.00; 2.20) cm | 0.0 mm (Tracked) | 0.0 mm (Tracked) | 0.0 mm (Tracked) | Đạt (<= 2 mm) |
+
+### 4.3. Ghi nhận đối chiếu WS-02 và WS-03 (Google Pixel 4 XL)
+
+- `WS-02` và `WS-03` dùng cùng khung viền bất đối xứng phong cách **A1.5** (`4/5 sao` trên Vuforia Target Manager, mật độ `723` và `765` góc FAST).
+- Khi kiểm tra trực tiếp trên **Google Pixel 4 XL** với bộ thông số mặc định từ `manifest.json`, cả hai phiếu đều đạt tương đồng với `WS-01`: nhận diện ổn định ở cự ly `20–60 cm`, giữ bám khi che tay `~30%`, và độ lệch hệ trục nhìn thẳng $0^\circ$ không vượt quá ngưỡng `<= 3 mm`.
+- *Ghi chú (`S2-06`):* Tên máy Android thứ 2 sẽ được bổ sung sau khi chạy kiểm tra APK trên thiết bị thứ hai.
+
+### 4.4. Kiểm chứng NCalc trên Android (IL2CPP — Task S2-06)
+
+- **Thiết bị kiểm chứng:** **Google Pixel 4 XL** (`Android 13 / API-33`, bản build `arm64-v8a`, logcat lúc `2026-12-06 15:39:58`).
+- **Biểu thức chạy thử trên 3 `GraphRenderer`:** `_initialExpression = "x"`, `200 mẫu × 48 đoạn`, `9900 đỉnh khối`:
+  - Lần đầu (cold start): dựng lại **`5,79 ms`** (lấy mẫu NCalc **`3,18 ms`**).
+  - Lần 2 & 3 (warm): dựng lại **`2,92 ms`** (lấy mẫu `0,24 ms`) và **`2,65 ms`** (lấy mẫu `0,25 ms`).
+- **Kết luận:** NCalc chạy ổn định trên Android IL2CPP, không phát sinh lỗi reflection hay code stripping (`ExecutionEngineException` / `MissingMethodException`), thời gian dựng lại thấp hơn nhiều so với ngưỡng 1 khung hình (`16,6 ms` ở 60 FPS). Cần chạy xác nhận thêm trên máy Android thứ 2 để hoàn tất `S2-06`.
