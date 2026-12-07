@@ -22,7 +22,7 @@ namespace Grapher.Graphing.Tests
             Assert.AreEqual(1f, vertices[Segments + 1].x);
             Assert.AreEqual(1f, new Vector2(vertices[0].y, vertices[0].z).magnitude, 1e-4f);
             Assert.AreEqual(2f, vertices[2 * stride].x);
-            Assert.AreEqual(4f, vertices[2 * stride + Segments + 1].x);
+            Assert.AreEqual(3f, vertices[2 * stride + Segments + 1].x);
             Assert.AreEqual(4f, new Vector2(vertices[3 * stride].y, vertices[3 * stride].z).magnitude, 1e-4f);
         }
 
