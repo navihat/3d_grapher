@@ -219,13 +219,23 @@ namespace Grapher.Graphing
                 function.SetParameter(parameter.Key, parameter.Value);
             }
 
+            // Kiểm tra trước khi thay hàm đang vẽ (kể cả a < b): lỗi thì giữ nguyên hình cũ.
+            var domainError = DomainValidator.Validate(function, a, b, requireNonNegative: false);
+            if (domainError != null)
+            {
+                return domainError;
+            }
+
             _function = function;
             _warnedTruncated = false;
             if (parent != null && transform.parent != parent)
             {
                 transform.SetParent(parent, false);
             }
-            return UpdateRange(a, b);
+            _a = a;
+            _b = b;
+            Rebuild();
+            return null;
         }
 
         public string UpdateRange(float a, float b)
@@ -237,6 +247,14 @@ namespace Grapher.Graphing
             if (!(a < b))
             {
                 return "Cận dưới a phải nhỏ hơn cận trên b.";
+            }
+
+            // Hàm có tiệm cận hoặc ra ngoài tập xác định trong [a, b]: báo lỗi thay vì vẽ gai.
+            // Không bắt f ≥ 0 vì miền tô cho phép f đổi dấu; khối dùng |f|, chồng đĩa và lát cắt tự kiểm tra f ≥ 0.
+            var domainError = DomainValidator.Validate(_function, a, b, requireNonNegative: false);
+            if (domainError != null)
+            {
+                return domainError;
             }
 
             _a = a;

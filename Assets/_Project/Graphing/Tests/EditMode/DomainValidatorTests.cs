@@ -120,6 +120,33 @@ namespace Grapher.Graphing.Tests
             Assert.IsNotNull(DomainValidator.Validate(Compile("tan x"), 0, 2, requireNonNegative: true));
         }
 
+        // S5-07: tiệm cận đứng nằm giữa hai mẫu không cho NaN/∞, phải phát hiện bằng bước nhảy
+        private static IEnumerable<TestCaseData> JumpCases()
+        {
+            yield return new TestCaseData("tan x", 0.0, 2.0,
+                "Hàm số không liên tục gần x = 1,57 thuộc đoạn [0; 2] (có tiệm cận đứng hoặc bước nhảy).")
+                .SetName("tan x qua π/2");
+            yield return new TestCaseData("1/(x - √2)", 1.0, 2.0,
+                "Hàm số không liên tục gần x = 1,41 thuộc đoạn [1; 2] (có tiệm cận đứng hoặc bước nhảy).")
+                .SetName("Tiệm cận tại √2, không trùng mẫu");
+        }
+
+        [TestCaseSource(nameof(JumpCases))]
+        public void Validate_AsymptoteBetweenSamples_ReturnsVietnameseError(string input, double a, double b,
+            string expected)
+        {
+            Assert.AreEqual(expected, DomainValidator.Validate(Compile(input), a, b, requireNonNegative: false));
+        }
+
+        [TestCase("tan x", 0.0, 1.0)]
+        [TestCase("e^x", 0.0, 5.0)]
+        [TestCase("x²", -10.0, 10.0)]
+        [TestCase("1/x", 0.01, 1.0)]
+        public void Validate_SteepButContinuous_ReturnsNull(string input, double a, double b)
+        {
+            Assert.IsNull(DomainValidator.Validate(Compile(input), a, b, requireNonNegative: false));
+        }
+
         [Test]
         public void Validate_NegativeCoefficient_ReturnsNegativeError()
         {
