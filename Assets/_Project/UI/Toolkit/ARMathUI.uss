@@ -103,11 +103,11 @@
 }
 
 .icon-settings {
-    background-image: url("project://database/Assets/UI Toolkit/Icons/settings.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/settings.svg");
 }
 
 .icon-menu {
-    background-image: url("project://database/Assets/UI Toolkit/Icons/menu.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/menu.svg");
 }
 
 /* Center AR Viewport */
@@ -368,7 +368,7 @@
 .check-badge-icon {
     width: 26px;
     height: 26px;
-    background-image: url("project://database/Assets/UI Toolkit/Icons/check.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/check.svg");
     -unity-background-scale-mode: scale-to-fit;
     -unity-background-image-tint-color: #FFFFFF;
 }
@@ -388,11 +388,11 @@
 }
 
 .axis-icon--ox {
-    background-image: url("project://database/Assets/UI Toolkit/Icons/axis-ox.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/axis-ox.svg");
 }
 
 .axis-icon--oy {
-    background-image: url("project://database/Assets/UI Toolkit/Icons/axis-oy.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/axis-oy.svg");
 }
 
 .axis-tag {
@@ -591,11 +591,11 @@
 }
 
 .stepper-icon--minus {
-    background-image: url("project://database/Assets/UI Toolkit/Icons/minus.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/minus.svg");
 }
 
 .stepper-icon--plus {
-    background-image: url("project://database/Assets/UI Toolkit/Icons/plus.svg");
+    background-image: url("project://database/Assets/_Project/UI/Toolkit/Icons/plus.svg");
 }
 
 .stepper-label {
