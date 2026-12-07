@@ -12,6 +12,8 @@ namespace Grapher.UI.Tests
         private const string UxmlPath = "Assets/_Project/UI/Toolkit/ARMathUI.uxml";
 
         private GameObject _hostObject;
+        private GameObject _documentObject;
+        private PanelSettings _panelSettings;
         private ARMathUIController _controller;
         private VisualElement _root;
         private FakeTargetOrigin _targetOrigin;
@@ -23,7 +25,17 @@ namespace Grapher.UI.Tests
             var tree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(UxmlPath);
             Assert.That(tree, Is.Not.Null, $"Không tìm thấy {UxmlPath}");
 
-            _root = tree.CloneTree();
+            // Sự kiện UI Toolkit chỉ được gửi đi khi phần tử nằm trong một panel,
+            // nên dựng UI qua UIDocument (runtime panel) thay vì CloneTree() rời.
+            _panelSettings = ScriptableObject.CreateInstance<PanelSettings>();
+            _documentObject = new GameObject("ARMathUIDocumentTest");
+            var document = _documentObject.AddComponent<UIDocument>();
+            document.panelSettings = _panelSettings;
+            document.visualTreeAsset = tree;
+            _root = document.rootVisualElement;
+            Assert.That(_root, Is.Not.Null, "UIDocument chưa tạo cây UI");
+            Assert.That(_root.panel, Is.Not.Null, "Cây UI chưa được gắn vào panel");
+
             _hostObject = new GameObject("ARMathUIControllerTest");
             _controller = _hostObject.AddComponent<ARMathUIController>();
             _targetOrigin = new FakeTargetOrigin();
@@ -37,6 +49,8 @@ namespace Grapher.UI.Tests
         {
             _controller.Unbind();
             Object.DestroyImmediate(_hostObject);
+            Object.DestroyImmediate(_documentObject);
+            Object.DestroyImmediate(_panelSettings);
         }
 
         [Test]
