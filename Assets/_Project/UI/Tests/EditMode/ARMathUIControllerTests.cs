@@ -9,7 +9,7 @@ namespace Grapher.UI.Tests
 {
     public class ARMathUIControllerTests
     {
-        private const string UxmlPath = "Assets/UI Toolkit/ARMathUI.uxml";
+        private const string UxmlPath = "Assets/_Project/UI/Toolkit/ARMathUI.uxml";
 
         private GameObject _hostObject;
         private ARMathUIController _controller;
