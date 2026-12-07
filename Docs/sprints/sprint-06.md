@@ -43,7 +43,7 @@ Hiện trạng đầu sprint (07/12): Gate 1 đạt; Gate 2 chưa đạt (xem [s
 | --- | --- | --- | --- | --- | --- |
 | S6-13 | Thử nội bộ với 2 người ngoài nhóm | Hùng | Ghi lại lỗi và chỗ người thử bị vướng; sửa lỗi chặn trước buổi đánh giá | CN 13/12 | ⬜ |
 | S6-14 | Ký `team-contract.md` | Thái, Hùng | Cả 3 người ký | T3 08/12 | 🔄 Thái ký 08/12; còn Hùng |
-| S6-15 | Báo cáo tuần 4 (commit) và tuần 5 (kỳ 30/11–06/12, PR #15–#16) | Thái | Lưu trong `Docs/weekly_report/` | T5 10/12 | 🔄 Bản .md EN/VI chờ review; chưa có .docx |
+| S6-15 | Báo cáo tuần 4 (commit) và tuần 5 (kỳ 30/11–06/12, PR #15–#16) | Thái | Lưu trong `Docs/weekly_report/` | T5 10/12 | 🔄 EN (.md, .docx) và VI (.md) chờ review |
 | S6-16 | Chốt tính năng cắt sau Gate 2 (bàn phím toán, trục Oy, nhập hàm tự do, OCR) | Cả nhóm | Ghi vào `DECISIONS.md` | T3 08/12 | ⬜ |
 | S6-17 | Demo Gate 3, review sprint 6, lập sprint 7 (buổi đánh giá) | Cả nhóm | Mục Review bên dưới được điền | CN 13/12 | ⬜ |
 
