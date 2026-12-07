@@ -1,9 +1,10 @@
+using System;
 using System.Globalization;
 
 namespace Grapher.Graphing
 {
     /// <summary>
-    /// Kiểm tra y = f(x) trước khi vẽ: f xác định trên [a, b]; khi dựng khối tròn xoay còn cần f(x) ≥ 0.
+    /// Kiểm tra y = f(x) trước khi vẽ: f xác định và liên tục trên [a, b]; khi dựng khối tròn xoay còn cần f(x) ≥ 0.
     /// Kiểm tra bằng lấy mẫu đều, nên chỗ hỏng chỉ nằm trong một khoảng hẹp giữa hai mẫu có thể bị bỏ sót.
     /// </summary>
     public static class DomainValidator
@@ -12,6 +13,9 @@ namespace Grapher.Graphing
 
         // Sai số làm tròn, ví dụ -sin(π) = -1,2e-16, không tính là giá trị âm.
         private const double NegativeTolerance = 1e-9;
+
+        // Chỉ kiểm tra trung điểm khi hai mẫu liền nhau chênh nhau hơn mức này (đơn vị đồ thị).
+        private const double JumpThreshold = 1d;
 
         /// <summary>
         /// Trả về null nếu hợp lệ, hoặc thông báo lỗi tiếng Việt chỉ ra điểm hỏng đầu tiên tính từ a.
@@ -25,6 +29,8 @@ namespace Grapher.Graphing
             }
 
             var last = SampleCount - 1;
+            var previousX = a;
+            var previousY = 0d;
             for (var i = 0; i <= last; i++)
             {
                 var x = a + (b - a) * i / last;
@@ -34,6 +40,13 @@ namespace Grapher.Graphing
                 {
                     return $"Hàm số không xác định tại x = {Format(x)} thuộc đoạn [{Format(a)}; {Format(b)}].";
                 }
+                if (i > 0 && HasJump(function, previousX, previousY, x, y))
+                {
+                    return $"Hàm số không liên tục gần x = {Format((previousX + x) / 2)} thuộc đoạn " +
+                           $"[{Format(a)}; {Format(b)}] (có tiệm cận đứng hoặc bước nhảy).";
+                }
+                previousX = x;
+                previousY = y;
                 if (requireNonNegative && y < -NegativeTolerance)
                 {
                     return $"Hàm số nhận giá trị âm tại x = {Format(x)} thuộc đoạn [{Format(a)}; {Format(b)}]. " +
@@ -41,6 +54,21 @@ namespace Grapher.Graphing
                 }
             }
             return null;
+        }
+
+        // Tiệm cận đứng nằm giữa hai mẫu (ví dụ tan x quanh π/2) không cho NaN/∞ tại mẫu nào, nhưng tạo bước nhảy.
+        // Giống CurveGeometry: khi |Δy| lớn, hàm liên tục trên khoảng nhỏ cho f(trung điểm) nằm giữa hai giá trị;
+        // qua tiệm cận hoặc bước nhảy thì f(trung điểm) vọt ra ngoài hoặc không xác định.
+        private static bool HasJump(CompiledFunction function, double x0, double y0, double x1, double y1)
+        {
+            if (Math.Abs(y1 - y0) <= JumpThreshold)
+            {
+                return false;
+            }
+
+            var middle = function.Evaluate((x0 + x1) / 2);
+            return double.IsNaN(middle) || double.IsInfinity(middle)
+                   || middle < Math.Min(y0, y1) || middle > Math.Max(y0, y1);
         }
 
         // Dấu phẩy thập phân kiểu Việt Nam. Không dùng CultureInfo("vi-VN") vì có thể thiếu trên Android IL2CPP.
