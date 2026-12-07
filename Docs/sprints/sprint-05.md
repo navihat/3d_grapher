@@ -24,10 +24,10 @@ Trạng thái dưới đây ghi theo những gì đã merge vào `main` (PR #13�
 
 | # | Việc | Xong khi | Issue | Trạng thái |
 | --- | --- | --- | --- | --- |
-| S5-06 | Hai đồ thị: miền giữa f và g, khối có lõi rỗng, mặt cắt hình vành khăn (cho Bài 3) | Vẽ được √x và x² trên [0; 1] trong Sandbox; test EditMode | | ⬜ |
-| S5-07 | Gọi `DomainValidator` trong `GraphRenderer.Draw`; sửa giá trị mong đợi trong test chồng đĩa | Hàm có tiệm cận báo lỗi tiếng Việt thay vì vẽ gai; Graphing 114/114 test đạt | | 🔄 Đã sửa test chồng đĩa (nhánh `fix/graphing-disk-stack-test`); còn `DomainValidator` |
-| S5-08 | Đo thời gian dựng lại khi kéo thanh trượt n và lát cắt trên máy thật | Số đo ghi vào `research-notes.md` | | ⬜ (đã có số đo lúc vẽ lần đầu: 2,65–5,79 ms trên Pixel 4 XL, PR #15) |
-| S5-09 | GitHub Projects board | Việc của sprint có Issue, số Issue ghi vào file sprint | | ⬜ |
+| S5-06 | Hai đồ thị: miền giữa f và g, khối có lõi rỗng, mặt cắt hình vành khăn (cho Bài 3) | Vẽ được √x và x² trên [0; 1] trong Sandbox; test EditMode | #20, PR #28 | 🔄 Xong code, chờ review (161/161 test). Chồng đĩa chưa hỗ trợ hai đồ thị |
+| S5-07 | Gọi `DomainValidator` trong `GraphRenderer.Draw`; sửa giá trị mong đợi trong test chồng đĩa | Hàm có tiệm cận báo lỗi tiếng Việt thay vì vẽ gai; Graphing 114/114 test đạt | #21, PR #18, #27 | 🔄 Test chồng đĩa đã sửa (PR #18); `DomainValidator` xong code, chờ review |
+| S5-08 | Đo thời gian dựng lại khi kéo thanh trượt n và lát cắt trên máy thật | Số đo ghi vào `research-notes.md` | #22 | ⬜ Cần điện thoại (đã có số đo lúc vẽ lần đầu: 2,65–5,79 ms trên Pixel 4 XL, PR #15; hai đồ thị trong Editor: 8,67 ms) |
+| S5-09 | GitHub Projects board | Việc của sprint có Issue, số Issue ghi vào file sprint | #23 | 🔄 Đã tạo Issue #20–#26 cho việc còn mở; chưa tạo board (token `gh` thiếu quyền `project`) |
 | S5-10 | Review và merge PR của nhóm | PR #13–#16 được review | | ✅ |
 
 ### Hùng — Bài tập và UI
@@ -38,7 +38,7 @@ Trạng thái dưới đây ghi theo những gì đã merge vào `main` (PR #13�
 | S5-12 | UI luồng AR 3 bước: quét phiếu → chọn trục → miền/khối/chồng đĩa | Controller gọi Tracking và Graphing qua interface Core; test EditMode đạt | PR #16 | ✅ Test sửa ở nhánh `fix/pr15-pr16-followups` (1/5 → 5/5) |
 | S5-13 | Dữ liệu bài tập (ScriptableObject) cho 3 bài; nạp bài và vẽ qua `IGraphRenderer` | Không viết cứng hàm trong code (UI hiện vẽ cứng y = x trên [0; 2]) | | ➡️ S6-08 |
 | S5-14 | Bước Dự đoán trong luồng POE: phải nộp trước khi hiện khối | Chạy hết một bài trong Sandbox | | ➡️ S6-09 |
-| S5-15 | Cập nhật wireframe theo bộ bài 3 dạng | Wireframe trên Figma, cả nhóm đồng ý | | ⬜ Hùng xác nhận |
+| S5-15 | Cập nhật wireframe theo bộ bài 3 dạng | Wireframe trên Figma, cả nhóm đồng ý | #24 | ⬜ Hùng xác nhận |
 | S5-16 | Bàn phím toán và chấm điểm chỉ ra bước sai (ba lỗi trong MT5) | Test EditMode cho từng dạng sai, thông báo tiếng Việt | | ➡️ S6-10 |
 | S5-17 | SUS tiếng Việt và mẫu pre/post test | File lưu trên Drive nhóm | | ➡️ S6-12 |
 
@@ -48,9 +48,9 @@ Trạng thái dưới đây ghi theo những gì đã merge vào `main` (PR #13�
 | --- | --- | --- | --- | --- |
 | S5-18 | Đánh giá Gate 1 trên phiếu in | Duy | Đủ 4 tiêu chí Gate 1 có số đo | ✅ PR #15 |
 | S5-19 | Gate 2: chốt tính năng lõi | Cả nhóm | Một bài POE chạy hết luồng trên điện thoại | ⛔ Chưa đạt, xem Review |
-| S5-20 | Lấy xác nhận giảng viên về hướng bài học | Thái | `DECISIONS.md` ghi đã chốt | ⬜ |
-| S5-21 | Ký `team-contract.md` | Cả nhóm | Cả 3 người ký | 🔄 Duy đã ký 07/12 |
-| S5-22 | Viết báo cáo tuần 4 (kỳ 23–29/11) | Thái | Lưu trong `Docs/weekly_report/week4/` | 🔄 Đã viết, chưa commit |
+| S5-20 | Lấy xác nhận giảng viên về hướng bài học | Thái | `DECISIONS.md` ghi đã chốt | ⬜ #25 |
+| S5-21 | Ký `team-contract.md` | Cả nhóm | Cả 3 người ký | 🔄 Duy ký 07/12, Thái ký 08/12; còn Hùng |
+| S5-22 | Viết báo cáo tuần 4 (kỳ 23–29/11) | Thái | Lưu trong `Docs/weekly_report/week4/` | ✅ #26; kèm báo cáo tuần 5 trong `week5/` |
 
 ## Review (điền ở buổi họp CN)
 

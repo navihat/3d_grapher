@@ -24,7 +24,7 @@ Hiện trạng đầu sprint (07/12): Gate 1 đạt; Gate 2 chưa đạt (xem [s
 
 | # | Việc | Xong khi | Hạn | Issue | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
-| S6-06 | Review và merge 3 nhánh: `fix/pr15-pr16-followups`, `fix/graphing-disk-stack-test`, `docs/sprint-05-06-readme` | Trên `main`: UI 5/5, Graphing 114/114, Tracking 16/16 test đạt | T3 08/12 | | ⬜ |
+| S6-06 | Review và merge 3 nhánh: `fix/pr15-pr16-followups`, `fix/graphing-disk-stack-test`, `docs/sprint-05-06-readme` | Trên `main`: UI 5/5, Graphing 114/114, Tracking 16/16 test đạt | T3 08/12 | | ✅ PR #17–#19 merge 07/12 |
 
 ### Hùng — Bài tập và UI
 
@@ -42,8 +42,8 @@ Hiện trạng đầu sprint (07/12): Gate 1 đạt; Gate 2 chưa đạt (xem [s
 | # | Việc | Người chính | Xong khi | Hạn | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | S6-13 | Thử nội bộ với 2 người ngoài nhóm | Hùng | Ghi lại lỗi và chỗ người thử bị vướng; sửa lỗi chặn trước buổi đánh giá | CN 13/12 | ⬜ |
-| S6-14 | Ký `team-contract.md` | Thái, Hùng | Cả 3 người ký | T3 08/12 | ⬜ |
-| S6-15 | Báo cáo tuần 4 (commit) và tuần 5 (kỳ 30/11–06/12, PR #15–#16) | Thái | Lưu trong `Docs/weekly_report/` | T5 10/12 | ⬜ |
+| S6-14 | Ký `team-contract.md` | Thái, Hùng | Cả 3 người ký | T3 08/12 | 🔄 Thái ký 08/12; còn Hùng |
+| S6-15 | Báo cáo tuần 4 (commit) và tuần 5 (kỳ 30/11–06/12, PR #15–#16) | Thái | Lưu trong `Docs/weekly_report/` | T5 10/12 | 🔄 Bản .md EN/VI chờ review; chưa có .docx |
 | S6-16 | Chốt tính năng cắt sau Gate 2 (bàn phím toán, trục Oy, nhập hàm tự do, OCR) | Cả nhóm | Ghi vào `DECISIONS.md` | T3 08/12 | ⬜ |
 | S6-17 | Demo Gate 3, review sprint 6, lập sprint 7 (buổi đánh giá) | Cả nhóm | Mục Review bên dưới được điền | CN 13/12 | ⬜ |
 
