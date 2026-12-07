@@ -355,9 +355,9 @@ def draw_ws00_blueprint(
         zorder=10,
     )
 
-    # 7. Axis scale 1 unit = 10.0 mm (0.01 m) between two adjacent x_ticks
-    x_ticks = m["x_ticks"]
-    t0, t1 = (x_ticks[0], x_ticks[1]) if len(x_ticks) >= 2 else (0.0, 1.0)
+    # 7. Axis scale: dimension arrow spans exactly 1 unit (x = 0 -> x = 1) so the
+    #    "1 unit = ... mm" label matches the drawn length whatever the tick spacing.
+    t0, t1 = 0.0, 1.0
     sx0, sx1 = ox + t0 * unit, ox + t1 * unit
     scale_y = py0 - 2.0
     for sx in (sx0, sx1):
