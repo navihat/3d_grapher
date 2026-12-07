@@ -15,6 +15,14 @@ namespace Grapher.Core
         string Draw(string expression, float a, float b, Transform parent);
 
         /// <summary>
+        /// Vẽ miền giữa đồ thị trên y = upper(x) và đồ thị dưới y = lower(x) trên [a, b], và khối có lõi rỗng
+        /// khi quay miền đó quanh Ox (mặt cắt hình vành khăn). Cần 0 ≤ lower(x) ≤ upper(x) trên [a, b].
+        /// lower rỗng thì giống Draw(upper, a, b, parent). Chồng đĩa chưa hỗ trợ khi có đồ thị dưới.
+        /// Trả về null nếu thành công, hoặc thông báo lỗi tiếng Việt.
+        /// </summary>
+        string Draw(string upperExpression, string lowerExpression, float a, float b, Transform parent);
+
+        /// <summary>
         /// Đổi cận [a, b] của đồ thị đang vẽ, chỉ cập nhật đỉnh, không tạo mesh mới.
         /// Trả về null nếu thành công, hoặc thông báo lỗi tiếng Việt.
         /// </summary>
@@ -33,13 +41,14 @@ namespace Grapher.Core
 
         /// <summary>
         /// Di chuyển lát cắt vuông góc Ox. Giá trị bán kính sau lần gọi thành công
-        /// có thể lấy qua SliceRadius.
+        /// có thể lấy qua SliceRadius (bán kính ngoài R) và SliceInnerRadius (bán kính trong r, bằng 0 khi chỉ có một đồ thị).
         /// </summary>
         string SetSlicePosition(float x);
 
         int DiskCount { get; }
         float SliceX { get; }
         float SliceRadius { get; }
+        float SliceInnerRadius { get; }
 
         /// <summary>
         /// Bật/tắt từng lớp hình.

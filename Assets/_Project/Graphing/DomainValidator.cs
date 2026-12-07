@@ -56,6 +56,43 @@ namespace Grapher.Graphing
             return null;
         }
 
+        /// <summary>
+        /// Kiểm tra miền giữa đồ thị trên y = f(x) và đồ thị dưới y = g(x) trước khi vẽ khối có lõi rỗng:
+        /// cả hai xác định và liên tục trên [a, b], và 0 ≤ g(x) ≤ f(x). Trả về null nếu hợp lệ,
+        /// hoặc thông báo lỗi tiếng Việt chỉ ra điểm hỏng đầu tiên tính từ a.
+        /// </summary>
+        public static string ValidateBetween(CompiledFunction upper, CompiledFunction lower, double a, double b)
+        {
+            var error = Validate(upper, a, b, requireNonNegative: false);
+            if (error != null)
+            {
+                return "Đồ thị trên: " + error;
+            }
+            error = Validate(lower, a, b, requireNonNegative: false);
+            if (error != null)
+            {
+                return "Đồ thị dưới: " + error;
+            }
+
+            var last = SampleCount - 1;
+            for (var i = 0; i <= last; i++)
+            {
+                var x = a + (b - a) * i / last;
+                var g = lower.Evaluate(x);
+                if (g < -NegativeTolerance)
+                {
+                    return $"Đồ thị dưới nhận giá trị âm tại x = {Format(x)} thuộc đoạn [{Format(a)}; {Format(b)}]. " +
+                           "Khối có lõi rỗng cần 0 ≤ g(x) ≤ f(x) trên cả đoạn.";
+                }
+                if (upper.Evaluate(x) < g - NegativeTolerance)
+                {
+                    return $"Đồ thị dưới nằm cao hơn đồ thị trên tại x = {Format(x)} thuộc đoạn [{Format(a)}; {Format(b)}]. " +
+                           "Khối có lõi rỗng cần 0 ≤ g(x) ≤ f(x) trên cả đoạn.";
+                }
+            }
+            return null;
+        }
+
         // Tiệm cận đứng nằm giữa hai mẫu (ví dụ tan x quanh π/2) không cho NaN/∞ tại mẫu nào, nhưng tạo bước nhảy.
         // Giống CurveGeometry: khi |Δy| lớn, hàm liên tục trên khoảng nhỏ cho f(trung điểm) nằm giữa hai giá trị;
         // qua tiệm cận hoặc bước nhảy thì f(trung điểm) vọt ra ngoài hoặc không xác định.

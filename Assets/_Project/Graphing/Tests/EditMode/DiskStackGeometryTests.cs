@@ -50,13 +50,47 @@ namespace Grapher.Graphing.Tests
 
             CrossSectionGeometry.Fill(2f, 3f, Segments, 2f * Mathf.PI, vertices, triangles);
 
+            // Hình tròn đặc = vành khăn có r = 0: vòng trong co về tâm, vòng ngoài bắt đầu ở Segments + 1
             Assert.AreEqual(new Vector3(2f, 0f, 0f), vertices[0]);
-            Assert.AreEqual(3f, new Vector2(vertices[1].y, vertices[1].z).magnitude, 1e-4f);
-            Assert.AreEqual(Segments * 6, triangles.Length);
+            Assert.AreEqual(3f, new Vector2(vertices[Segments + 2].y, vertices[Segments + 2].z).magnitude, 1e-4f);
+            Assert.AreEqual(Segments * 12, triangles.Length);
             foreach (var index in triangles)
             {
                 Assert.That(index, Is.InRange(0, vertices.Length - 1));
             }
+        }
+
+        // S5-06, Bài 3: lát cắt tại x = 0,25 của khối quay miền giữa √x và x² là hình vành khăn
+        // R = 0,5, r = 0,0625; diện tích π(R² − r²) ≈ 0,246π, không phải π(R − r)² ≈ 0,191π.
+        [Test]
+        public void CrossSection_Annulus_VerticesOnTwoRingsAndAreaIsPiTimesRSquaredMinusRSquared()
+        {
+            const int segments = 256;
+            const float outer = 0.5f;
+            const float inner = 0.0625f;
+            var vertices = new Vector3[CrossSectionGeometry.VertexCount(segments)];
+            var triangles = new int[CrossSectionGeometry.TriangleIndexCount(segments)];
+
+            CrossSectionGeometry.Fill(0.25f, outer, inner, segments, 2f * Mathf.PI, vertices, triangles);
+
+            for (var j = 0; j <= segments; j++)
+            {
+                Assert.AreEqual(inner, new Vector2(vertices[j].y, vertices[j].z).magnitude, 1e-5f);
+                Assert.AreEqual(outer, new Vector2(vertices[segments + 1 + j].y, vertices[segments + 1 + j].z).magnitude, 1e-5f);
+                Assert.AreEqual(0.25f, vertices[j].x);
+            }
+
+            // Mỗi khe ghi 4 tam giác: 2 tam giác mặt -X rồi 2 tam giác mặt +X; chỉ cộng một mặt
+            var area = 0f;
+            for (var t = 0; t < triangles.Length; t += 12)
+            {
+                for (var k = 0; k < 6; k += 3)
+                {
+                    var a = vertices[triangles[t + k]];
+                    area += Vector3.Cross(vertices[triangles[t + k + 1]] - a, vertices[triangles[t + k + 2]] - a).magnitude / 2f;
+                }
+            }
+            Assert.AreEqual(Mathf.PI * (outer * outer - inner * inner), area, 1e-3f);
         }
     }
 }

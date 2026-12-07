@@ -42,6 +42,17 @@ namespace Grapher.Graphing
             RecordTiming();
         }
 
+        // S5-06, Bài 3: miền giữa y = √x (trên) và y = x² (dưới) trên [0; 1], khối có lõi rỗng.
+        private void DrawTwoFunctions()
+        {
+            _a = 0f;
+            _b = 1f;
+            _sliceX = 0.25f;
+            _maxRebuildMilliseconds = 0;
+            _error = _renderer.Draw("sqrt(x)", "x²", _a, _b, null);
+            RecordTiming();
+        }
+
         private void RecordTiming()
         {
             if (_error == null && _renderer.LastRebuildMilliseconds > _maxRebuildMilliseconds)
@@ -58,11 +69,18 @@ namespace Grapher.Graphing
 
             GUILayout.BeginArea(new Rect(10f, 10f, width, Screen.height / scale - 20f));
 
+            GUILayout.BeginHorizontal();
             var selected = GUILayout.SelectionGrid(_selected, _expressions, _expressions.Length);
+            var twoFunctions = GUILayout.Button("Bài 3: √x và x² trên [0; 1]", GUILayout.ExpandWidth(false));
+            GUILayout.EndHorizontal();
             if (selected != _selected)
             {
                 _selected = selected;
                 DrawSelected();
+            }
+            if (twoFunctions)
+            {
+                DrawTwoFunctions();
             }
 
             var k = Slider("k", _k, -3f, 3f);
@@ -120,7 +138,7 @@ namespace Grapher.Graphing
                             $"(lấy mẫu {_renderer.LastSampleMilliseconds:F2} ms), lớn nhất {_maxRebuildMilliseconds:F2} ms");
             if (_showSlice && _error == null)
             {
-                GUILayout.Label($"f({_renderer.SliceX:F2}) = {_renderer.SliceRadius:F3}");
+                GUILayout.Label($"x = {_renderer.SliceX:F2}: R = {_renderer.SliceRadius:F3}, r = {_renderer.SliceInnerRadius:F3}");
             }
             if (_error != null)
             {

@@ -3,7 +3,8 @@ using UnityEngine;
 namespace Grapher.Graphing
 {
     /// <summary>
-    /// Tính toán hình học thuần (không cần scene): lấy mẫu y = f(x) và dựng lưới miền giữa đồ thị và Ox.
+    /// Tính toán hình học thuần (không cần scene): lấy mẫu y = f(x) và dựng lưới miền giữa đồ thị và Ox
+    /// (hoặc giữa hai đồ thị).
     /// Quy ước toạ độ: phiếu giấy nằm trên mặt phẳng XZ của GraphRoot, điểm (x, y) của đồ thị nằm ở (x, lift, y).
     /// Mọi mảng do nơi gọi cấp sẵn để đổi cận/hệ số không cấp phát bộ nhớ mới.
     /// </summary>
@@ -126,7 +127,7 @@ namespace Grapher.Graphing
 
         /// <summary>
         /// Chỉ số tam giác của dải miền tô, chỉ phụ thuộc số mẫu nên tạo một lần.
-        /// Đỉnh 2i nằm trên Ox, đỉnh 2i + 1 nằm trên đồ thị tại mẫu thứ i.
+        /// Đỉnh 2i nằm trên Ox (hoặc đồ thị dưới), đỉnh 2i + 1 nằm trên đồ thị tại mẫu thứ i.
         /// </summary>
         public static int[] CreateAreaTriangles(int sampleCount)
         {
@@ -153,12 +154,23 @@ namespace Grapher.Graphing
         /// </summary>
         public static void FillAreaVertices(Vector2[] samples, Vector3[] vertices, float lift)
         {
+            FillAreaVertices(samples, null, vertices, lift);
+        }
+
+        /// <summary>
+        /// Đỉnh của dải miền tô giữa đồ thị samples và đồ thị lowerSamples (cùng hoành độ); lowerSamples = null là Ox.
+        /// Đỉnh 2i nằm trên đồ thị dưới, đỉnh 2i + 1 nằm trên đồ thị trên. Mẫu NaN/∞ của đồ thị dưới coi là 0;
+        /// mẫu NaN/∞ của đồ thị trên dồn đỉnh trên về đỉnh dưới nên dải chỗ đó bị bỏ trống.
+        /// </summary>
+        public static void FillAreaVertices(Vector2[] samples, Vector2[] lowerSamples, Vector3[] vertices, float lift)
+        {
             for (var i = 0; i < samples.Length; i++)
             {
                 var x = samples[i].x;
-                var y = IsFinite(samples[i].y) ? samples[i].y : 0f;
-                vertices[2 * i] = new Vector3(x, lift, 0f);
-                vertices[2 * i + 1] = new Vector3(x, lift, y);
+                var lower = lowerSamples != null && IsFinite(lowerSamples[i].y) ? lowerSamples[i].y : 0f;
+                var upper = IsFinite(samples[i].y) ? samples[i].y : lower;
+                vertices[2 * i] = new Vector3(x, lift, lower);
+                vertices[2 * i + 1] = new Vector3(x, lift, upper);
             }
         }
 
