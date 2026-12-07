@@ -24,10 +24,10 @@ Trạng thái dưới đây ghi theo những gì đã merge vào `main` (PR #13�
 
 | # | Việc | Xong khi | Issue | Trạng thái |
 | --- | --- | --- | --- | --- |
-| S5-06 | Hai đồ thị: miền giữa f và g, khối có lõi rỗng, mặt cắt hình vành khăn (cho Bài 3) | Vẽ được √x và x² trên [0; 1] trong Sandbox; test EditMode | #20, PR #28 | 🔄 Xong code, chờ review (161/161 test). Chồng đĩa chưa hỗ trợ hai đồ thị |
-| S5-07 | Gọi `DomainValidator` trong `GraphRenderer.Draw`; sửa giá trị mong đợi trong test chồng đĩa | Hàm có tiệm cận báo lỗi tiếng Việt thay vì vẽ gai; Graphing 114/114 test đạt | #21, PR #18, #27 | 🔄 Test chồng đĩa đã sửa (PR #18); `DomainValidator` xong code, chờ review |
+| S5-06 | Hai đồ thị: miền giữa f và g, khối có lõi rỗng, mặt cắt hình vành khăn (cho Bài 3) | Vẽ được √x và x² trên [0; 1] trong Sandbox; test EditMode | #20, PR #28, #30 | ✅ 161/161 test; thử trong ThaiTest. Chồng đĩa chưa hỗ trợ hai đồ thị |
+| S5-07 | Gọi `DomainValidator` trong `GraphRenderer.Draw`; sửa giá trị mong đợi trong test chồng đĩa | Hàm có tiệm cận báo lỗi tiếng Việt thay vì vẽ gai; Graphing 114/114 test đạt | #21, PR #18, #27 | ✅ |
 | S5-08 | Đo thời gian dựng lại khi kéo thanh trượt n và lát cắt trên máy thật | Số đo ghi vào `research-notes.md` | #22 | ⬜ Cần điện thoại (đã có số đo lúc vẽ lần đầu: 2,65–5,79 ms trên Pixel 4 XL, PR #15; hai đồ thị trong Editor: 8,67 ms) |
-| S5-09 | GitHub Projects board | Việc của sprint có Issue, số Issue ghi vào file sprint | #23 | 🔄 Đã tạo Issue #20–#26 cho việc còn mở; chưa tạo board (token `gh` thiếu quyền `project`) |
+| S5-09 | GitHub Projects board | Việc của sprint có Issue, số Issue ghi vào file sprint | #23 | ✅ [Board](https://github.com/users/navihat/projects/1); Issue #20–#26 (sprint 5), #31–#45 (sprint 6) |
 | S5-10 | Review và merge PR của nhóm | PR #13–#16 được review | | ✅ |
 
 ### Hùng — Bài tập và UI
