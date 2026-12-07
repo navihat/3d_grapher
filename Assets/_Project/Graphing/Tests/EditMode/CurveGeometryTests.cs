@@ -184,6 +184,22 @@ namespace Grapher.Graphing.Tests
         }
 
         [Test]
+        public void FillAreaVertices_TwoCurves_LowerVertexOnLowerCurve()
+        {
+            // S5-06, Bài 3: miền giữa y = √x (trên) và y = x² (dưới)
+            var upper = new[] { new Vector2(0.25f, 0.5f), new Vector2(1f, 1f) };
+            var lower = new[] { new Vector2(0.25f, 0.0625f), new Vector2(1f, 1f) };
+            var vertices = new Vector3[4];
+
+            CurveGeometry.FillAreaVertices(upper, lower, vertices, 0.01f);
+
+            Assert.AreEqual(new Vector3(0.25f, 0.01f, 0.0625f), vertices[0]);
+            Assert.AreEqual(new Vector3(0.25f, 0.01f, 0.5f), vertices[1]);
+            Assert.AreEqual(new Vector3(1f, 0.01f, 1f), vertices[2]);
+            Assert.AreEqual(new Vector3(1f, 0.01f, 1f), vertices[3], "Hai đồ thị cắt nhau tại x = 1");
+        }
+
+        [Test]
         public void FillAreaVertices_PointOutsideDomain_CollapsesToAxis()
         {
             var samples = new[] { new Vector2(0f, float.NaN), new Vector2(1f, float.PositiveInfinity) };

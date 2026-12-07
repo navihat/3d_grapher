@@ -147,6 +147,45 @@ namespace Grapher.Graphing.Tests
             Assert.IsNull(DomainValidator.Validate(Compile(input), a, b, requireNonNegative: false));
         }
 
+        // S5-06: miền giữa hai đồ thị cho khối có lõi rỗng cần 0 ≤ g(x) ≤ f(x)
+        [Test]
+        public void ValidateBetween_SqrtOverXSquaredOnZeroToOne_ReturnsNull()
+        {
+            Assert.IsNull(DomainValidator.ValidateBetween(Compile("√x"), Compile("x²"), 0, 1));
+        }
+
+        [Test]
+        public void ValidateBetween_CurvesCrossInsideRange_ReturnsError()
+        {
+            // Trên (1; 2] thì x² > √x
+            var error = DomainValidator.ValidateBetween(Compile("√x"), Compile("x²"), 0, 2);
+
+            StringAssert.StartsWith("Đồ thị dưới nằm cao hơn đồ thị trên tại x = 1", error);
+            StringAssert.EndsWith("Khối có lõi rỗng cần 0 ≤ g(x) ≤ f(x) trên cả đoạn.", error);
+        }
+
+        [Test]
+        public void ValidateBetween_LowerNegative_ReturnsError()
+        {
+            Assert.AreEqual("Đồ thị dưới nhận giá trị âm tại x = 0 thuộc đoạn [0; 2]. " +
+                            "Khối có lõi rỗng cần 0 ≤ g(x) ≤ f(x) trên cả đoạn.",
+                DomainValidator.ValidateBetween(Compile("2"), Compile("x - 1"), 0, 2));
+        }
+
+        [Test]
+        public void ValidateBetween_LowerUndefined_NamesLowerCurve()
+        {
+            Assert.AreEqual("Đồ thị dưới: Hàm số không xác định tại x = -1 thuộc đoạn [-1; 1].",
+                DomainValidator.ValidateBetween(Compile("2"), Compile("sqrt(x)"), -1, 1));
+        }
+
+        [Test]
+        public void ValidateBetween_UpperUndefined_NamesUpperCurve()
+        {
+            Assert.AreEqual("Đồ thị trên: Hàm số không xác định tại x = 0 thuộc đoạn [0; 1].",
+                DomainValidator.ValidateBetween(Compile("ln x"), Compile("0"), 0, 1));
+        }
+
         [Test]
         public void Validate_NegativeCoefficient_ReturnsNegativeError()
         {

@@ -11,7 +11,8 @@ namespace Grapher.Graphing
 {
     /// <summary>
     /// Vẽ y = f(x) trên [a, b] dưới GraphRoot: đường cong (LineRenderer), miền giữa đồ thị và Ox (Mesh)
-    /// và khối tròn xoay quanh Ox (Mesh).
+    /// và khối tròn xoay quanh Ox (Mesh). Có thêm đồ thị dưới y = g(x) thì miền nằm giữa hai đồ thị
+    /// và khối có lõi rỗng bán kính g(x) (mặt cắt hình vành khăn).
     /// 1 đơn vị đồ thị = 1 đơn vị local của GraphRoot; phiếu giấy là mặt phẳng XZ.
     /// Hệ số (ví dụ k trong k*sqrt(x)) phải được khai báo bằng SetParameter trước khi gọi Draw.
     /// Đường cong bị cắt tại điểm gián đoạn: mỗi đoạn liền vẽ bằng một LineRenderer, các bản sao của _curve
@@ -50,6 +51,9 @@ namespace Grapher.Graphing
         [Tooltip("Chỉ vẽ phần đường cong có |y| không vượt quá giá trị này (đơn vị đồ thị = cm); miền và khối không đổi")]
         [SerializeField] private float _curveYMax = 10f;
 
+        [Tooltip("Màu đường cong của đồ thị dưới y = g(x) (Bài 3: y = x² màu cam)")]
+        [SerializeField] private Color _lowerCurveColor = new Color(0.91f, 0.45f, 0.05f);
+
         [Header("Vẽ thử khi chạy (để trống thì không vẽ)")]
         [SerializeField] private string _initialExpression = "sqrt(x)";
         [SerializeField] private float _initialA = 0f;
@@ -57,6 +61,7 @@ namespace Grapher.Graphing
 
         private readonly Dictionary<string, float> _parameters = new Dictionary<string, float>();
         private CompiledFunction _function;
+        private CompiledFunction _lowerFunction;
         private float _a;
         private float _b;
 
@@ -66,6 +71,14 @@ namespace Grapher.Graphing
         private NativeArray<Vector3> _curveNative;
         private Vector2Int[] _curveSegments;
         private bool _warnedTruncated;
+
+        private Vector2[] _lowerSamples;
+        private LineRenderer[] _lowerCurves;
+        private Vector3[] _lowerCurvePositions;
+        private NativeArray<Vector3> _lowerCurveNative;
+        private Vector2Int[] _lowerCurveSegments;
+        private Material _lowerCurveMaterial;
+
         private Vector3[] _areaVertices;
         private Mesh _areaMesh;
 
@@ -88,6 +101,7 @@ namespace Grapher.Graphing
         public int DiskCount { get; private set; } = MinDiskCount;
         public float SliceX { get; private set; }
         public float SliceRadius { get; private set; }
+        public float SliceInnerRadius { get; private set; }
 
         private readonly Stopwatch _stopwatch = new Stopwatch();
 
@@ -108,7 +122,20 @@ namespace Grapher.Graphing
             _curves[0] = _curve;
             for (var k = 1; k < _curves.Length; k++)
             {
-                _curves[k] = CloneCurve(k);
+                _curves[k] = CloneCurve(_curve.name + " " + k);
+            }
+
+            _lowerSamples = new Vector2[_sampleCount];
+            _lowerCurvePositions = new Vector3[_sampleCount * 2];
+            _lowerCurveNative = new NativeArray<Vector3>(_lowerCurvePositions.Length, Allocator.Persistent);
+            _lowerCurveSegments = new Vector2Int[MaxCurveSegments];
+            // Material của đường cong quyết định màu, nên đồ thị dưới dùng bản sao material với màu riêng.
+            _lowerCurveMaterial = new Material(_curve.sharedMaterial) { name = "GraphLowerCurve", color = _lowerCurveColor };
+            _lowerCurves = new LineRenderer[MaxCurveSegments];
+            for (var k = 0; k < _lowerCurves.Length; k++)
+            {
+                _lowerCurves[k] = CloneCurve(_curve.name + " Lower " + k);
+                _lowerCurves[k].sharedMaterial = _lowerCurveMaterial;
             }
             _areaVertices = new Vector3[_sampleCount * 2];
 
@@ -165,6 +192,7 @@ namespace Grapher.Graphing
             Destroy(_solidMesh);
             Destroy(_diskStackMesh);
             Destroy(_crossSectionMesh);
+            Destroy(_lowerCurveMaterial);
             for (var k = 1; k < _curves.Length; k++)
             {
                 if (_curves[k] != null)
@@ -172,17 +200,28 @@ namespace Grapher.Graphing
                     Destroy(_curves[k].gameObject);
                 }
             }
+            foreach (var curve in _lowerCurves)
+            {
+                if (curve != null)
+                {
+                    Destroy(curve.gameObject);
+                }
+            }
             if (_curveNative.IsCreated)
             {
                 _curveNative.Dispose();
             }
+            if (_lowerCurveNative.IsCreated)
+            {
+                _lowerCurveNative.Dispose();
+            }
         }
 
         // Bản sao chỉ có LineRenderer (không Instantiate cả GameObject của _curve, vì nó có thể mang GraphRenderer).
-        private LineRenderer CloneCurve(int index)
+        private LineRenderer CloneCurve(string name)
         {
             var source = _curve.transform;
-            var clone = new GameObject(_curve.name + " " + index);
+            var clone = new GameObject(name);
             clone.layer = _curve.gameObject.layer;
             clone.transform.SetParent(source.parent, false);
             clone.transform.SetLocalPositionAndRotation(source.localPosition, source.localRotation);
@@ -209,24 +248,31 @@ namespace Grapher.Graphing
 
         public string Draw(string expression, float a, float b, Transform parent)
         {
-            if (!CompiledFunction.TryCompile(expression, out var function, out var error, _parameters.Keys.ToArray()))
+            return Draw(expression, null, a, b, parent);
+        }
+
+        public string Draw(string upperExpression, string lowerExpression, float a, float b, Transform parent)
+        {
+            if (!TryCompile(upperExpression, out var function, out var error))
             {
                 return error;
             }
 
-            foreach (var parameter in _parameters)
+            CompiledFunction lowerFunction = null;
+            if (!string.IsNullOrWhiteSpace(lowerExpression) && !TryCompile(lowerExpression, out lowerFunction, out error))
             {
-                function.SetParameter(parameter.Key, parameter.Value);
+                return "Đồ thị dưới: " + error;
             }
 
             // Kiểm tra trước khi thay hàm đang vẽ (kể cả a < b): lỗi thì giữ nguyên hình cũ.
-            var domainError = DomainValidator.Validate(function, a, b, requireNonNegative: false);
+            var domainError = ValidateDomain(function, lowerFunction, a, b);
             if (domainError != null)
             {
                 return domainError;
             }
 
             _function = function;
+            _lowerFunction = lowerFunction;
             _warnedTruncated = false;
             if (parent != null && transform.parent != parent)
             {
@@ -249,9 +295,7 @@ namespace Grapher.Graphing
                 return "Cận dưới a phải nhỏ hơn cận trên b.";
             }
 
-            // Hàm có tiệm cận hoặc ra ngoài tập xác định trong [a, b]: báo lỗi thay vì vẽ gai.
-            // Không bắt f ≥ 0 vì miền tô cho phép f đổi dấu; khối dùng |f|, chồng đĩa và lát cắt tự kiểm tra f ≥ 0.
-            var domainError = DomainValidator.Validate(_function, a, b, requireNonNegative: false);
+            var domainError = ValidateDomain(_function, _lowerFunction, a, b);
             if (domainError != null)
             {
                 return domainError;
@@ -272,7 +316,32 @@ namespace Grapher.Graphing
             }
 
             _function.SetParameter(name, value);
+            _lowerFunction?.SetParameter(name, value);
             Rebuild();
+        }
+
+        private bool TryCompile(string expression, out CompiledFunction function, out string error)
+        {
+            if (!CompiledFunction.TryCompile(expression, out function, out error, _parameters.Keys.ToArray()))
+            {
+                return false;
+            }
+
+            foreach (var parameter in _parameters)
+            {
+                function.SetParameter(parameter.Key, parameter.Value);
+            }
+            return true;
+        }
+
+        // Hàm có tiệm cận hoặc ra ngoài tập xác định trong [a, b]: báo lỗi thay vì vẽ gai.
+        // Một đồ thị: không bắt f ≥ 0 vì miền tô cho phép f đổi dấu; khối dùng |f|, chồng đĩa và lát cắt tự kiểm tra f ≥ 0.
+        // Hai đồ thị: cần 0 ≤ g ≤ f để khối có lõi rỗng đúng nghĩa.
+        private static string ValidateDomain(CompiledFunction upper, CompiledFunction lower, float a, float b)
+        {
+            return lower == null
+                ? DomainValidator.Validate(upper, a, b, requireNonNegative: false)
+                : DomainValidator.ValidateBetween(upper, lower, a, b);
         }
 
         public string SetDiskCount(int count)
@@ -322,9 +391,20 @@ namespace Grapher.Graphing
                 return "Bán kính f(x) phải không âm tại vị trí lát cắt.";
             }
 
+            var innerValue = _lowerFunction?.Evaluate(x) ?? 0d;
+            if (double.IsNaN(innerValue) || double.IsInfinity(innerValue))
+            {
+                return "Đồ thị dưới không xác định tại vị trí lát cắt này.";
+            }
+            if (innerValue < 0d || innerValue > value)
+            {
+                return "Bán kính trong g(x) phải nằm trong khoảng từ 0 đến f(x) tại vị trí lát cắt.";
+            }
+
             SliceX = x;
             SliceRadius = (float)value;
-            CrossSectionGeometry.Fill(SliceX, SliceRadius, _explorationSegments,
+            SliceInnerRadius = (float)innerValue;
+            CrossSectionGeometry.Fill(SliceX, SliceRadius, SliceInnerRadius, _explorationSegments,
                 _solidSweepDegrees * Mathf.Deg2Rad, _crossSectionVertices, _crossSectionTriangles);
             _crossSectionMesh.vertices = _crossSectionVertices;
             _crossSectionMesh.triangles = _crossSectionTriangles;
@@ -343,6 +423,10 @@ namespace Grapher.Graphing
             {
                 case GraphLayer.Curve:
                     foreach (var curve in _curves)
+                    {
+                        curve.enabled = visible;
+                    }
+                    foreach (var curve in _lowerCurves)
                     {
                         curve.enabled = visible;
                     }
@@ -367,7 +451,12 @@ namespace Grapher.Graphing
         public void Clear()
         {
             _function = null;
+            _lowerFunction = null;
             foreach (var curve in _curves)
+            {
+                curve.positionCount = 0;
+            }
+            foreach (var curve in _lowerCurves)
             {
                 curve.positionCount = 0;
             }
@@ -394,23 +483,24 @@ namespace Grapher.Graphing
         {
             _stopwatch.Restart();
             CurveGeometry.Sample(_function, _a, _b, _samples);
+            var lowerSamples = _lowerFunction != null ? _lowerSamples : null;
+            if (lowerSamples != null)
+            {
+                CurveGeometry.Sample(_lowerFunction, _a, _b, lowerSamples);
+            }
             LastSampleMilliseconds = _stopwatch.Elapsed.TotalMilliseconds;
 
-            var segmentCount = CurveGeometry.FillCurveSegments(_function, _samples, _curveYMax, _curveLift,
-                _curvePositions, _curveSegments, out var truncated);
-            var used = segmentCount > 0 ? _curveSegments[segmentCount - 1].x + _curveSegments[segmentCount - 1].y : 0;
-            NativeArray<Vector3>.Copy(_curvePositions, _curveNative, used);
-            for (var k = 0; k < _curves.Length; k++)
+            var truncated = UpdateCurves(_function, _samples, _curves, _curvePositions, _curveNative, _curveSegments);
+            if (lowerSamples != null)
             {
-                if (k < segmentCount)
+                truncated |= UpdateCurves(_lowerFunction, lowerSamples, _lowerCurves, _lowerCurvePositions,
+                    _lowerCurveNative, _lowerCurveSegments);
+            }
+            else
+            {
+                foreach (var curve in _lowerCurves)
                 {
-                    var segment = _curveSegments[k];
-                    _curves[k].positionCount = segment.y;
-                    _curves[k].SetPositions(_curveNative.GetSubArray(segment.x, segment.y));
-                }
-                else
-                {
-                    _curves[k].positionCount = 0;
+                    curve.positionCount = 0;
                 }
             }
             if (truncated && !_warnedTruncated)
@@ -419,11 +509,11 @@ namespace Grapher.Graphing
                 Debug.LogWarning($"[GraphRenderer] Đường cong có hơn {MaxCurveSegments} đoạn, chỉ vẽ {MaxCurveSegments} đoạn đầu.", this);
             }
 
-            CurveGeometry.FillAreaVertices(_samples, _areaVertices, _areaLift);
+            CurveGeometry.FillAreaVertices(_samples, lowerSamples, _areaVertices, _areaLift);
             _areaMesh.vertices = _areaVertices;
             _areaMesh.RecalculateBounds();
 
-            SolidGeometry.Fill(_samples, _solidSegments, _solidSweepDegrees * Mathf.Deg2Rad,
+            SolidGeometry.Fill(_samples, lowerSamples, _solidSegments, _solidSweepDegrees * Mathf.Deg2Rad,
                 _solidVertices, _solidTriangles);
             _solidMesh.vertices = _solidVertices;
             _solidMesh.triangles = _solidTriangles;
@@ -433,6 +523,30 @@ namespace Grapher.Graphing
             RebuildExplorationMeshes();
 
             LastRebuildMilliseconds = _stopwatch.Elapsed.TotalMilliseconds;
+        }
+
+        // Ghi đường cong của một đồ thị vào bộ LineRenderer của nó; trả về true nếu có đoạn bị bỏ vì quá MaxCurveSegments.
+        private bool UpdateCurves(CompiledFunction function, Vector2[] samples, LineRenderer[] curves,
+            Vector3[] positions, NativeArray<Vector3> native, Vector2Int[] segments)
+        {
+            var segmentCount = CurveGeometry.FillCurveSegments(function, samples, _curveYMax, _curveLift,
+                positions, segments, out var truncated);
+            var used = segmentCount > 0 ? segments[segmentCount - 1].x + segments[segmentCount - 1].y : 0;
+            NativeArray<Vector3>.Copy(positions, native, used);
+            for (var k = 0; k < curves.Length; k++)
+            {
+                if (k < segmentCount)
+                {
+                    var segment = segments[k];
+                    curves[k].positionCount = segment.y;
+                    curves[k].SetPositions(native.GetSubArray(segment.x, segment.y));
+                }
+                else
+                {
+                    curves[k].positionCount = 0;
+                }
+            }
+            return truncated;
         }
 
         private void CreateExplorationMeshes()
@@ -471,6 +585,12 @@ namespace Grapher.Graphing
 
         private bool TryFillDiskStack(out string error)
         {
+            if (_lowerFunction != null)
+            {
+                error = "Chồng đĩa chưa hỗ trợ miền giữa hai đồ thị.";
+                return false;
+            }
+
             var width = (_b - _a) / DiskCount;
             for (var i = 0; i < DiskCount; i++)
             {

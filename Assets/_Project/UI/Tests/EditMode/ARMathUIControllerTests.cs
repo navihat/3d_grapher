@@ -178,8 +178,15 @@ namespace Grapher.UI.Tests
             public int DiskCount { get; private set; } = 4;
             public float SliceX { get; private set; }
             public float SliceRadius => 1f;
+            public float SliceInnerRadius => 0f;
 
             public string Draw(string expression, float a, float b, Transform parent)
+            {
+                DrawCallCount++;
+                return null;
+            }
+
+            public string Draw(string upperExpression, string lowerExpression, float a, float b, Transform parent)
             {
                 DrawCallCount++;
                 return null;

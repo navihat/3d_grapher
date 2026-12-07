@@ -58,6 +58,22 @@ namespace Grapher.Graphing.Tests
             Assert.AreEqual("Chưa có hàm số để vẽ.", _renderer.UpdateRange(1f, 2f));
         }
 
+        // S5-06: hai đồ thị
+        [Test]
+        public void DrawTwo_CurvesCrossInsideRange_ReturnsErrorAndKeepsNoFunction()
+        {
+            var error = _renderer.Draw("sqrt(x)", "x²", 0f, 2f, null);
+
+            StringAssert.StartsWith("Đồ thị dưới nằm cao hơn đồ thị trên", error);
+            Assert.AreEqual("Chưa có hàm số để vẽ.", _renderer.UpdateRange(0f, 1f));
+        }
+
+        [Test]
+        public void DrawTwo_LowerSyntaxError_NamesLowerCurve()
+        {
+            StringAssert.StartsWith("Đồ thị dưới: ", _renderer.Draw("sqrt(x)", "x +", 0f, 1f, null));
+        }
+
         [TestCase(2f, 2f)]
         [TestCase(4f, 0f)]
         public void Draw_LowerBoundNotLessThanUpper_ReturnsError(float a, float b)
