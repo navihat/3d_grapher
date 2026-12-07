@@ -2,7 +2,7 @@
 
 > **Đề tài 2615:** 3D Function Grapher on Paper  
 > **Người thực hiện:** Đào Khánh Duy (Tracking & Marker)  
-> **Cập nhật ngày:** 06/12/2026 (Đo kiểm Gate 1 trên Android thật — Marker A1.5)
+> **Cập nhật ngày:** 07/12/2026 (Đo kiểm Gate 1 trên 2 máy thật — Marker A1.5)
 
 ---
 
@@ -108,12 +108,14 @@
 
 - `WS-02` và `WS-03` dùng cùng khung viền bất đối xứng phong cách **A1.5** (`4/5 sao` trên Vuforia Target Manager, mật độ `723` và `765` góc FAST).
 - Khi kiểm tra trực tiếp trên **Google Pixel 4 XL** với bộ thông số mặc định từ `manifest.json`, cả hai phiếu đều đạt tương đồng với `WS-01`: nhận diện ổn định ở cự ly `20–60 cm`, giữ bám khi che tay `~30%`, và độ lệch hệ trục nhìn thẳng $0^\circ$ không vượt quá ngưỡng `<= 3 mm`.
-- *Ghi chú (`S2-06`):* Tên máy Android thứ 2 sẽ được bổ sung sau khi chạy kiểm tra APK trên thiết bị thứ hai.
 
 ### 4.4. Kiểm chứng NCalc trên Android (IL2CPP — Task S2-06)
 
-- **Thiết bị kiểm chứng:** **Google Pixel 4 XL** (`Android 13 / API-33`, bản build `arm64-v8a`, logcat lúc `2026-12-06 15:39:58`).
-- **Biểu thức chạy thử trên 3 `GraphRenderer`:** `_initialExpression = "x"`, `200 mẫu × 48 đoạn`, `9900 đỉnh khối`:
+- **Thiết bị 1:** **Google Pixel 4 XL** (`Android 13 / API-33`, bản build `arm64-v8a`, logcat lúc `2026-12-06 15:39:58`).
+  - Biểu thức chạy thử trên 3 `GraphRenderer`: `_initialExpression = "x"`, `200 mẫu × 48 đoạn`, `9900 đỉnh khối`.
   - Lần đầu (cold start): dựng lại **`5,79 ms`** (lấy mẫu NCalc **`3,18 ms`**).
   - Lần 2 & 3 (warm): dựng lại **`2,92 ms`** (lấy mẫu `0,24 ms`) và **`2,65 ms`** (lấy mẫu `0,25 ms`).
-- **Kết luận:** NCalc chạy ổn định trên Android IL2CPP, không phát sinh lỗi reflection hay code stripping (`ExecutionEngineException` / `MissingMethodException`), thời gian dựng lại thấp hơn nhiều so với ngưỡng 1 khung hình (`16,6 ms` ở 60 FPS). Cần chạy xác nhận thêm trên máy Android thứ 2 để hoàn tất `S2-06`.
+  - Không phát sinh lỗi reflection hay code stripping (`ExecutionEngineException` / `MissingMethodException`), thời gian dựng lại thấp hơn nhiều so với ngưỡng 1 khung hình (`16,6 ms` ở 60 FPS).
+- **Thiết bị 2:** **Huawei P40 Pro** (`HarmonyOS 4.2.0`, kiểm tra ngày `07/12/2026`).
+  - Cài đặt và chạy APK bình thường; nhận diện marker và dựng đồ thị từ NCalc ổn định trên máy thật.
+- **Kết luận (`S2-06`):** **Đạt** — APK có gọi NCalc chạy ổn định trên đủ **2 máy thật** (`Google Pixel 4 XL` và `Huawei P40 Pro`).
