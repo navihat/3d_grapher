@@ -289,6 +289,29 @@
     opacity: 0.45;
 }
 
+.unity-button.secondary-btn {
+    height: 84px;
+    background-color: var(--color-primary-tint);
+    border-width: 2px;
+    border-color: var(--color-primary-track);
+    border-radius: var(--radius-btn);
+    color: var(--color-primary);
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+}
+
+.unity-button.secondary-btn:hover:enabled,
+.unity-button.secondary-btn:focus:enabled {
+    background-color: #DCEBFA;
+    border-color: var(--color-primary);
+}
+
+.unity-button.secondary-btn:active:enabled {
+    background-color: #C8DDF5;
+}
+
 /* Step 2: Axis Cards */
 .axis-cards-row {
     flex-direction: row;
