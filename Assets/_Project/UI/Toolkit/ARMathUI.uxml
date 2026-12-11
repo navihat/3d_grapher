@@ -75,16 +75,16 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- MÀN 3: KHỐI AR & LÁT CẮT (ĐĨA) -->
+            <!-- MÀN 3: QUAN SÁT ĐỒ THỊ -->
             <ui:VisualElement name="step-3-panel" class="step-panel hidden">
                 <ui:VisualElement class="segmented-control">
                     <ui:Button name="tab-mien" text="Miền" class="segment-btn" />
                     <ui:Button name="tab-khoi" text="Khối" class="segment-btn" />
-                    <ui:Button name="tab-latcat" text="Lát cắt / Đĩa" class="segment-btn segment-btn--active" />
+                    <ui:Button name="tab-latcat" text="Đĩa" class="segment-btn segment-btn--active" />
                 </ui:VisualElement>
 
                 <ui:VisualElement name="disk-controls" class="disk-controls">
-                    <ui:Label text="Tăng số n để chia hình khối thành n đĩa" class="slider-title" />
+                    <ui:Label text="Điều chỉnh số đĩa (n)" class="slider-title" />
                     <ui:SliderInt name="disk-slider" low-value="4" high-value="32" value="12" show-input-field="false" class="custom-slider" />
 
                     <ui:VisualElement class="stepper-row">
@@ -103,10 +103,7 @@
                     <ui:Label name="mode-hint-desc" text="" class="mode-hint-desc" />
                 </ui:VisualElement>
 
-                <ui:VisualElement class="primary-btn-shell">
-                    <ui:VisualElement class="primary-btn-shadow" picking-mode="Ignore" />
-                    <ui:Button name="btn-integral" text="Lập tích phân" class="primary-btn" />
-                </ui:VisualElement>
+                <ui:Button name="btn-change-axis" text="Đổi trục quay" class="secondary-btn" />
             </ui:VisualElement>
 
         </ui:VisualElement>

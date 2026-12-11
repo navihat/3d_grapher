@@ -113,7 +113,7 @@ namespace Grapher.UI.Tests
             _targetOrigin.IsTracked = true;
             _controller.ShowStep3();
 
-            Assert.That(_root.Q<Label>("header-title").text, Is.EqualTo("3 • Khối AR & Lát cắt (đĩa)"));
+            Assert.That(_root.Q<Label>("header-title").text, Is.EqualTo("3 • Quan sát đồ thị 3D"));
             Assert.That(_root.Q("header-action-icon").ClassListContains("icon-menu"), Is.True);
             Assert.That(_controller.ActiveViewMode, Is.EqualTo(SolidViewMode.Disks));
             Assert.That(_controller.DiskCount, Is.EqualTo(ARMathUIController.DefaultDiskCount));
@@ -146,15 +146,15 @@ namespace Grapher.UI.Tests
         }
 
         [Test]
-        public void Step3_EstablishIntegralButton_RaisesEvent()
+        public void Step3_ChangeAxisButton_ReturnsToAxisSelection()
         {
             _controller.ShowStep3();
-            var raised = false;
-            _controller.EstablishIntegralRequested += () => raised = true;
 
-            Submit(_root.Q<Button>("btn-integral"));
+            Submit(_root.Q<Button>("btn-change-axis"));
 
-            Assert.That(raised, Is.True);
+            Assert.That(_controller.CurrentStep, Is.EqualTo(ARMathUIStep.SelectAxis));
+            Assert.That(_root.Q("step-2-panel").ClassListContains("hidden"), Is.False);
+            Assert.That(_root.Q("step-3-panel").ClassListContains("hidden"), Is.True);
         }
 
         private static void Submit(VisualElement target)

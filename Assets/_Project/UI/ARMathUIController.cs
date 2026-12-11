@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace Grapher.UI
 {
     /// <summary>
-    /// Điều khiển giao diện UI Toolkit 3 bước (Quét phiếu -> Chọn trục -> Khối AR & Lát cắt đĩa)
+    /// Điều khiển giao diện UI Toolkit 3 bước (Quét phiếu -> Chọn trục -> Quan sát đồ thị 3D)
     /// và đồng bộ với ITargetOrigin, IGraphRenderer qua interface trong Grapher.Core.
     /// </summary>
     public class ARMathUIController : MonoBehaviour
@@ -71,11 +71,11 @@ namespace Grapher.UI
         private VisualElement _diskSliderFill;
         private Button _btnMinus;
         private Button _btnPlus;
+        private Button _btnChangeAxis;
         private Label _diskCountLabel;
         private VisualElement _modeHintCard;
         private Label _modeHintTitle;
         private Label _modeHintDesc;
-        private Button _btnIntegral;
 
         private EventCallback<ChangeEvent<int>> _sliderChangedCallback;
 
@@ -91,7 +91,6 @@ namespace Grapher.UI
         public event Action<RotationAxisOption> AxisSelected;
         public event Action<SolidViewMode> ViewModeChanged;
         public event Action<int> DiskCountChanged;
-        public event Action EstablishIntegralRequested;
         public event Action SettingsRequested;
         public event Action MenuRequested;
         public event Action ButtonFeedbackRequested;
@@ -199,11 +198,11 @@ namespace Grapher.UI
             _diskSlider = _root.Q<SliderInt>("disk-slider");
             _btnMinus = _root.Q<Button>("btn-minus");
             _btnPlus = _root.Q<Button>("btn-plus");
+            _btnChangeAxis = _root.Q<Button>("btn-change-axis");
             _diskCountLabel = _root.Q<Label>("disk-count-label");
             _modeHintCard = _root.Q<VisualElement>("mode-hint-card");
             _modeHintTitle = _root.Q<Label>("mode-hint-title");
             _modeHintDesc = _root.Q<Label>("mode-hint-desc");
-            _btnIntegral = _root.Q<Button>("btn-integral");
 
             SetupSliderVisualFill();
             RegisterCallbacks();
@@ -229,7 +228,7 @@ namespace Grapher.UI
             if (_tabDisks != null) _tabDisks.clicked -= HandleTabDisksClicked;
             if (_btnMinus != null) _btnMinus.clicked -= HandleMinusClicked;
             if (_btnPlus != null) _btnPlus.clicked -= HandlePlusClicked;
-            if (_btnIntegral != null) _btnIntegral.clicked -= HandleIntegralClicked;
+            if (_btnChangeAxis != null) _btnChangeAxis.clicked -= HandleChangeAxisClicked;
             if (_headerActionBtn != null) _headerActionBtn.clicked -= HandleHeaderActionClicked;
             if (_btnRescan != null) _btnRescan.clicked -= HandleRescanClicked;
             if (_btnResetGraph != null) _btnResetGraph.clicked -= HandleResetGraphClicked;
@@ -338,7 +337,7 @@ namespace Grapher.UI
 
             if (_headerTitle != null)
             {
-                _headerTitle.text = "3 • Khối AR & Lát cắt (đĩa)";
+                _headerTitle.text = "3 • Quan sát đồ thị 3D";
             }
 
             SetHeaderIcon(isMenuIcon: true);
@@ -489,7 +488,7 @@ namespace Grapher.UI
             if (_tabDisks != null) _tabDisks.clicked += HandleTabDisksClicked;
             if (_btnMinus != null) _btnMinus.clicked += HandleMinusClicked;
             if (_btnPlus != null) _btnPlus.clicked += HandlePlusClicked;
-            if (_btnIntegral != null) _btnIntegral.clicked += HandleIntegralClicked;
+            if (_btnChangeAxis != null) _btnChangeAxis.clicked += HandleChangeAxisClicked;
             if (_headerActionBtn != null) _headerActionBtn.clicked += HandleHeaderActionClicked;
             if (_btnRescan != null) _btnRescan.clicked += HandleRescanClicked;
             if (_btnResetGraph != null) _btnResetGraph.clicked += HandleResetGraphClicked;
@@ -579,17 +578,10 @@ namespace Grapher.UI
             SetDiskCount(DiskCount + 1);
         }
 
-        private void HandleIntegralClicked()
+        private void HandleChangeAxisClicked()
         {
             ButtonFeedbackRequested?.Invoke();
-            if (EstablishIntegralRequested != null)
-            {
-                EstablishIntegralRequested.Invoke();
-            }
-            else
-            {
-                ShowFeedback("Đã sẵn sàng chuyển sang bước Lập tích phân.", isWarning: false);
-            }
+            ShowStep2();
         }
 
         private void HandleHeaderActionClicked()
